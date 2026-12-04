@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { partnerCards, projects, reviews, faqs, socials } from '../data.js'
 
 // Show reel (1389:5788): demo video from the JHP website, cropped to fill the 1417 × 845 frame.
@@ -243,7 +244,31 @@ function Project({ p, headingRef, reveal, style }) {
 export function Work() {
   const [expanded, setExpanded] = useState(false)
   const firstNewRef = useRef(null)
+  const rootRef = useRef(null)
   const visible = expanded ? projects : projects.slice(0, INITIAL_PROJECTS)
+
+  // Once the whole case-study list has scrolled out of view, fold it back to the first 3 so it's
+  // in its starting state (with Show More) when the visitor comes back. If the list is above the
+  // screen, shift the scroll position by the height it lost so the page doesn't jump.
+  useEffect(() => {
+    if (!expanded) return
+    const el = rootRef.current
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) return
+      const above = e.boundingClientRect.bottom <= 0
+      const before = el.getBoundingClientRect().height
+      const y = window.scrollY
+      flushSync(() => setExpanded(false))
+      if (above) {
+        // set from the saved position: some browsers already re-anchor the scroll on their own
+        const lost = before - el.getBoundingClientRect().height
+        window.scrollTo({ top: y - lost, behavior: 'instant' })
+      }
+    })
+    // (its first report comes right away, while the list is still on screen, and is ignored)
+    io.observe(el)
+    return () => io.disconnect()
+  }, [expanded])
 
   const showMore = () => {
     setExpanded(true)
@@ -252,7 +277,7 @@ export function Work() {
   }
 
   return (
-    <div id="work">
+    <div id="work" ref={rootRef} className={expanded ? 'work is-expanded' : 'work'}>
       {visible.map((p, i) => (
         <Project
           key={p.title + i}
@@ -288,18 +313,6 @@ export function WhyMe() {
       </div>
       <div className="why__img" />
     </section>
-  )
-}
-
-// Work process image (1389:6565) + values heading (1389:6177)
-export function Process() {
-  return (
-    <>
-      <section className="process">
-        <img src="/assets/work-process.png" alt="My work process: Understand, Define, Ideate, Final Mockup, Test, Approval, Delivery" />
-      </section>
-      <h2 className="values">My Values Define Who I am and Guide my Work</h2>
-    </>
   )
 }
 
