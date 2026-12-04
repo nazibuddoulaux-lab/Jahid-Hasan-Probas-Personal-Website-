@@ -1,0 +1,1634 @@
+/* ---------- Tokens (from Figma) ---------- */
+:root {
+  --bg: #310102;
+  --accent: rgba(240, 95, 51, 0.94);
+  --text: rgba(255, 255, 255, 0.94);
+  --text-80: rgba(255, 255, 255, 0.8);
+  --text-57: rgba(255, 255, 255, 0.57);
+  --placeholder: #7d4f4f;
+  --border-11: rgba(255, 255, 255, 0.11);
+  --stage: 1440px;
+  --gutter: 80px;
+  --font: 'Inter', system-ui, sans-serif;
+  --font-sora: 'Sora', var(--font);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  /* The design uses "Inter Display" = Inter's optical size 32 cut */
+  font-variation-settings: 'opsz' 32;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* These layers use regular "Inter" in Figma */
+.values,
+.faq,
+.follow__link {
+  font-variation-settings: normal;
+  font-optical-sizing: auto;
+}
+
+img {
+  display: block;
+  max-width: none;
+}
+
+h1,
+h2,
+h3,
+p,
+blockquote,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.page {
+  overflow-x: clip;
+}
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed;
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.nav__pill,
+.nav__round {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav__pill {
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.nav__round {
+  padding: 16px;
+  transition: background 0.2s;
+}
+
+.nav__round:hover,
+.nav__icon-btn:hover {
+  opacity: 0.8;
+}
+
+.nav__brand img {
+  width: 105.024px;
+  height: 18.312px;
+}
+
+.nav__icon-btn {
+  display: flex;
+}
+
+.nav__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  background: rgba(49, 1, 2, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+}
+
+.nav__menu a {
+  display: block;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-size: 16px;
+}
+
+.nav__menu a:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: 854px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.hero__stage {
+  position: relative;
+  width: var(--stage);
+  height: 100%;
+  margin: 0 auto;
+}
+
+.hero__glow {
+  position: absolute;
+  left: -636px;
+  top: -608px;
+  width: 1316px;
+  height: 1316px;
+  pointer-events: none;
+  will-change: transform;
+  /* slow left → right, then eases back right → left */
+  animation: glow-drift-x 28s ease-in-out infinite alternate;
+}
+
+.hero__glow-float {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  /* gentle up/down float along the way (different period so the path feels organic) */
+  animation: glow-drift-y 9s ease-in-out infinite alternate;
+}
+
+.hero__glow-float img {
+  width: 100%;
+  height: 100%;
+}
+
+/* Grain from the Figma noise effect, masked to the round glow */
+.hero__glow-grain {
+  position: absolute;
+  inset: 0;
+  background: url('/assets/hero-grain.svg');
+  opacity: 0.9;
+  -webkit-mask-image: radial-gradient(circle at center, #000 0, #000 35%, transparent 57%);
+  mask-image: radial-gradient(circle at center, #000 0, #000 35%, transparent 57%);
+}
+
+@keyframes glow-drift-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(420px);
+  }
+}
+
+@keyframes glow-drift-y {
+  from {
+    transform: translateY(-40px);
+  }
+  to {
+    transform: translateY(50px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__glow,
+  .hero__glow-float {
+    animation: none;
+  }
+}
+
+.hero__portrait {
+  position: absolute;
+  left: 383px;
+  top: 157px;
+  width: 695px;
+  height: 868px;
+}
+
+.hero__portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero__portrait::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(169.07deg, rgba(49, 1, 2, 0) 32.361%, rgb(49, 1, 2) 84.371%);
+}
+
+.hero__grid {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1440px;
+  height: 1450px;
+  pointer-events: none;
+}
+
+.hero__tile {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: #fff;
+  pointer-events: none;
+}
+
+/* ---- Portrait puzzle (green area: x 360–1080, y 134–854) ---- */
+@media (min-width: 1024px) {
+  .hero__portrait {
+    display: none;
+  }
+  /* the headline overlaps the puzzle area; let drags reach the pieces underneath */
+  .hero__title {
+    pointer-events: none;
+  }
+}
+
+.puzzle {
+  position: absolute;
+  width: 720px;
+  height: 720px;
+  /* no z-index/transform here, so a lifted piece can rise above the grid lines */
+}
+
+.puzzle__piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.puzzle__inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.puzzle__art {
+  position: absolute;
+}
+
+.puzzle__art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.puzzle__art::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(169.07deg, rgba(49, 1, 2, 0) 32.361%, rgb(49, 1, 2) 84.371%);
+}
+
+.puzzle.is-active .puzzle__piece:not(.is-fixed) {
+  cursor: grab;
+}
+
+.puzzle.is-active .puzzle__piece:not(.is-fixed):hover .puzzle__inner {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+
+.puzzle.is-dragging,
+.puzzle.is-dragging .puzzle__piece {
+  cursor: grabbing;
+}
+
+/* the piece being dragged follows the pointer 1:1 and lifts above everything */
+.puzzle__piece.is-lifted {
+  z-index: 5;
+  transition: none;
+}
+
+.puzzle__piece.is-lifted .puzzle__inner {
+  transform: scale(1.06);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.puzzle__target {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 120px;
+  height: 120px;
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4);
+  z-index: 4;
+  pointer-events: none;
+  transition: transform 0.12s ease-out;
+}
+
+/* Shuffle / Reload button in the solid square at (1080, 134) */
+.hero__puzzle-btn {
+  position: absolute;
+  left: 1080px;
+  top: 134px;
+  width: 120px;
+  height: 120px;
+  padding: 0;
+  border: 0;
+  background: rgba(255, 255, 255, 0);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.hero__puzzle-btn:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero__puzzle-btn:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.6);
+  outline-offset: -1px;
+}
+
+.hero__puzzle-icon {
+  position: absolute;
+  left: 48px;
+  top: 48px;
+  width: 24px;
+  height: 24px;
+  transition: opacity 0.3s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero__puzzle-btn:hover .hero__puzzle-icon {
+  transform: scale(1.12);
+}
+
+.hero__puzzle-btn:active .hero__puzzle-icon {
+  transform: scale(0.92);
+}
+
+.hero__puzzle-icon--reload {
+  opacity: 0;
+  transform: rotate(-120deg);
+}
+
+.hero__puzzle-btn.is-reload .hero__puzzle-icon--shuffle {
+  opacity: 0;
+  transform: rotate(120deg);
+}
+
+.hero__puzzle-btn.is-reload .hero__puzzle-icon--reload {
+  opacity: 1;
+  transform: none;
+}
+
+.hero__puzzle-btn.is-reload:hover .hero__puzzle-icon--reload {
+  transform: rotate(-45deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .puzzle__piece,
+  .puzzle__inner,
+  .hero__puzzle-icon {
+    transition: none;
+  }
+}
+
+/* each number of the 10+ count slides up softly into place */
+.count-up__num {
+  display: inline-block;
+  animation: count-num-in 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes count-num-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(14px) scale(0.96);
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count-up__num {
+    animation: none;
+  }
+}
+
+.hero__intro {
+  position: absolute;
+  left: 60px;
+  top: 548px; /* label is shorter now; keeps the headline where the design has it (y 575) */
+  width: 493px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+/* Eyebrow label above the headline: no box, small tracked caps */
+.hero__badge {
+  position: relative;
+  top: -6px; /* nudged up; headline stays put */
+  padding-left: 3px; /* optically aligns with the headline's "I" */
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.64);
+}
+
+.hero__title {
+  font-weight: 400;
+  font-size: 64px;
+  line-height: 0.99;
+  letter-spacing: -1.92px;
+  text-transform: capitalize;
+  color: var(--text);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* Sits exactly over its 120×120 tile (left 360, top 374), number centered */
+.hero__years {
+  position: absolute;
+  left: 360px;
+  top: 374px;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 34px;
+  line-height: 0.99;
+  letter-spacing: -1.02px;
+}
+
+.hero__about {
+  position: absolute;
+  left: 1053px;
+  top: 380px;
+  width: 327px;
+  font-size: 16px;
+  line-height: 1.33;
+  color: var(--text-80);
+}
+
+.hero__resume {
+  position: absolute;
+  left: 1053px;
+  top: 713px;
+  width: 213px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(2.65px);
+  -webkit-backdrop-filter: blur(2.65px);
+  font-size: 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.hero__resume:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.hero__resume-icon {
+  position: relative;
+  width: 24px;
+  height: 24px;
+}
+
+.hero__resume-icon img {
+  position: absolute;
+  left: 2.25px;
+  top: 3.25px;
+  width: 19.5px;
+  height: 17.5px;
+}
+
+/* ---------- Logo marquee ---------- */
+.marquee {
+  position: relative;
+  height: 102px; /* fade rectangles in the design are 102px tall */
+  margin-top: 97px; /* fades start at y 951 in the design (hero ends at 854) */
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee 42s linear infinite; /* ~60px/s */
+  will-change: transform;
+}
+
+/* pause while hovering anywhere on the strip */
+.marquee:hover .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 17.41px;
+  padding-right: 17.41px; /* same gap at the seam between the two copies */
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* outlined pill around each logo (Figma: 63.84px tall, 0.91px #555 border) */
+.client {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 63.838px;
+  padding: 0 25.535px;
+  border-radius: 45.425px;
+  box-shadow: inset 0 0 0 0.909px #555; /* inside stroke, like Figma (adds no width) */
+}
+
+.client--wide {
+  padding: 0 39.899px;
+}
+
+.client img {
+  display: block;
+  flex: none;
+}
+
+.client--image {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.client__joseph {
+  display: flex;
+  gap: 3.692px;
+}
+
+.client__joseph-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.marquee__fade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 266px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.marquee__fade--left {
+  left: 0;
+  background: linear-gradient(to right, #310102 25.376%, rgba(49, 1, 2, 0));
+}
+
+.marquee__fade--right {
+  right: 0;
+  background: linear-gradient(to left, #310102 25.376%, rgba(49, 1, 2, 0));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    animation-duration: 150s;
+  }
+}
+
+/* ---------- Layered scroll: video slides up over the pinned hero + logos ---------- */
+.layered {
+  position: relative;
+}
+
+.layered__pin {
+  position: sticky;
+  /* top is set from JS so the whole block is visible before it pins */
+  top: 0;
+  z-index: 0;
+  /* --cover (0 → 1) is driven by scroll as the video rises over this block */
+  --cover: 0;
+  opacity: calc(1 - var(--cover) * 0.85);
+  filter: grayscale(var(--cover));
+}
+
+.layered__over {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Show reel ---------- */
+.showreel {
+  margin: 100.92px auto 0; /* 120px from the bottom of the logo pills (strip is 102px, pills 63.84px, centred) */
+  width: min(1417px, calc(100% - 24px));
+}
+
+/* same box as the old placeholder: full width, 1417:845; the video is cropped to fill it */
+.showreel__frame {
+  width: 100%;
+  aspect-ratio: 1417 / 845;
+  overflow: hidden;
+  border-radius: 20px;
+  isolation: isolate; /* keeps the video clipped to the rounded corners while it plays */
+  background: #2a0a0b;
+  /* soft, layered shadow so the video reads as a sheet lifting over the section behind it */
+  box-shadow:
+    0 -2px 6px rgba(0, 0, 0, 0.18),
+    0 -14px 32px -6px rgba(0, 0, 0, 0.35),
+    0 -40px 80px -20px rgba(0, 0, 0, 0.45);
+}
+
+.showreel__frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Partner cards ---------- */
+.cards {
+  width: min(1344px, calc(100% - 48px));
+  margin: 120px auto 0; /* 120px below the show reel video */
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #7c2b2c;
+  border-radius: 20px;
+  padding: 100px 50px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+}
+
+/* ---- Outline light: a dim glow that travels around each card's edge ----
+   A conic gradient (bright only in a short arc) is masked down to a thin ring hugging the
+   border; rotating the gradient's start angle moves the light around the card.
+   Each card runs at its own speed/start point, and the middle one turns the other way. */
+@property --beam-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.card::before,
+.card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 19px; /* card radius minus its 1px border */
+  pointer-events: none;
+  z-index: 2;
+  background: conic-gradient(
+    from calc(var(--beam-angle) + var(--beam-start, 0deg)),
+    transparent 0deg,
+    transparent 290deg,
+    rgba(240, 95, 51, 0.18) 320deg,
+    rgba(255, 190, 160, 0.55) 350deg,
+    rgba(255, 220, 200, 0.6) 356deg,
+    transparent 360deg
+  );
+  /* keep only a ring along the edge */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam-spin var(--beam-time, 9s) linear infinite var(--beam-dir, normal);
+}
+
+/* crisp 1px line */
+.card::before {
+  padding: 1px;
+}
+
+/* soft halo around it */
+.card::after {
+  padding: 6px;
+  filter: blur(6px);
+  opacity: 0.5;
+}
+
+.card:nth-child(1) {
+  --beam-time: 9s;
+  --beam-start: 0deg;
+}
+
+.card:nth-child(2) {
+  --beam-time: 11s;
+  --beam-start: 180deg;
+  --beam-dir: reverse; /* counter-clockwise */
+}
+
+.card:nth-child(3) {
+  --beam-time: 10s;
+  --beam-start: 90deg;
+}
+
+@keyframes beam-spin {
+  to {
+    --beam-angle: 360deg;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card::before,
+  .card::after {
+    animation: none;
+  }
+}
+
+.card__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: linear-gradient(to bottom, rgba(32, 32, 32, 0.2), rgba(32, 32, 32, 0));
+  pointer-events: none;
+}
+
+.card__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  mix-blend-mode: overlay;
+  opacity: 0.2;
+  border-radius: 20px;
+}
+
+.card__abstract {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 788px;
+  height: 590px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.card__logos {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Each circle's outline + fill lives on ::before so it can fade in on its own
+   (animating the ring element itself would also hide the rings nested inside it). */
+.ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent; /* keeps the original size; the visible border is on ::before */
+  border-radius: 100px;
+}
+
+.ring::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid #333;
+  border-radius: inherit;
+  background: var(--ring-bg);
+}
+
+.ring--1 {
+  padding: 18px; /* equal gaps between circles: 18px outer→middle, 18px middle→inner */
+  --ring-bg: linear-gradient(to bottom, #1a1a1a, rgba(26, 26, 26, 0) 56.595%);
+}
+
+.ring--2 {
+  padding: 18px;
+  --ring-bg: linear-gradient(to bottom, #1a1a1a, rgba(26, 26, 26, 0) 65.801%);
+}
+
+.ring--3 {
+  padding: 16px;
+  border-radius: 75px;
+  --ring-bg: linear-gradient(to bottom, #1a1a1a, rgba(26, 26, 26, 0));
+}
+
+.ring__logo {
+  position: relative;
+  width: 34px;
+  height: 34px;
+}
+
+.ring__logo img {
+  width: 34px;
+  height: 34px;
+}
+
+.ring__logo .card__dx {
+  position: absolute;
+  left: 2.27%;
+  top: 15.91%;
+  width: 95.46%;
+  height: 68.18%;
+}
+
+/* ---- reveal: circles appear one after another, then the icon ---- */
+.ring::before,
+.ring__logo,
+.card__plus {
+  transition-property: opacity, transform, filter;
+  transition-duration: 0.9s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--card, 0) * 0.22s + var(--d, 0) * 0.14s);
+}
+
+.cards:not(.is-in) .ring::before {
+  opacity: 0;
+  transform: scale(0.86);
+}
+
+.cards:not(.is-in) .ring__logo,
+.cards:not(.is-in) .card__plus {
+  opacity: 0;
+  transform: scale(0.8);
+  filter: blur(4px);
+}
+
+/* spinning layer for the icon (rotation is driven from JS on reveal and on hover) */
+.ring__spin {
+  position: absolute;
+  inset: 0;
+  display: block;
+  will-change: rotate;
+}
+
+.ring--1 {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring::before,
+  .ring__logo,
+  .card__plus {
+    transition: none;
+  }
+  .cards:not(.is-in) .ring::before,
+  .cards:not(.is-in) .ring__logo,
+  .cards:not(.is-in) .card__plus {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+.card__text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.card__text h3 {
+  font-family: var(--font-sora);
+  font-weight: 600;
+  font-size: 24px;
+  color: #fff;
+}
+
+.card__text p {
+  font-family: var(--font-sora);
+  font-size: 18px;
+  color: #8c8c8c;
+}
+
+/* ---------- Work / projects ---------- */
+#work {
+  margin-top: 40px; /* + the project's 120px top padding = 160px from the cards to the first title */
+}
+
+.project {
+  /* 100px between case studies: 50px under one + 50px over the next, so when neighbours have
+     different backgrounds the space splits evenly across the colour change */
+  padding: 50px 0;
+}
+
+/* outer edges of the list keep their original breathing room */
+.project:first-child {
+  padding-top: 120px;
+}
+
+.project:last-child {
+  padding-bottom: 120px;
+}
+
+/* "Show More" after the first 3 case studies (same look as Download Resume, no icon) */
+.work__more {
+  display: flex;
+  justify-content: center;
+  padding: 50px var(--gutter) 120px; /* 50 + the case study's 50 above = 100px, like between case studies */
+}
+
+.btn-outline {
+  width: 213px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(2.65px);
+  -webkit-backdrop-filter: blur(2.65px);
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 1.5;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-outline:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 2px;
+}
+
+/* newly revealed case studies rise in gently, one after another */
+.project--reveal {
+  animation: project-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(min(var(--i, 0), 3) * 0.08s);
+}
+
+.project h2:focus {
+  outline: none;
+}
+
+@keyframes project-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project--reveal {
+    animation: none;
+  }
+}
+
+.project--tinted {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.project__head {
+  width: min(var(--stage), 100%);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.project__head > div {
+  max-width: 504px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.project__head h2 {
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.project__head p {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-57);
+}
+
+.tag {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.31);
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  line-height: 10px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.gallery {
+  margin-top: 44px; /* tag → gallery: half of the design's 88px */
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  user-select: none;
+}
+
+.gallery::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery.is-dragging {
+  cursor: grabbing;
+}
+
+.gallery__track {
+  display: flex;
+  gap: 24px;
+  width: max-content;
+  /* first image lines up with the case study title (same gutter as .project__head) */
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+.shot {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  flex: none;
+}
+
+.shot--wide {
+  width: 517px;
+}
+
+.shot--narrow {
+  width: 302px;
+}
+
+.shot__img {
+  height: 389px;
+  border-radius: 12px;
+  background: var(--placeholder);
+}
+
+.shot figcaption {
+  padding: 10px;
+  max-width: 449px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-57);
+}
+
+.shot__lead {
+  color: rgba(255, 255, 255, 0.84);
+}
+
+/* ---------- Why me ---------- */
+.why {
+  width: min(var(--stage), 100%);
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) + 7px) 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.why__text {
+  width: 425px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.why__text h2 {
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.why__text p {
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--text-80);
+}
+
+.why__img {
+  width: 517px;
+  height: 613px;
+  flex: none;
+  border-radius: 12px;
+  background: var(--placeholder);
+}
+
+/* ---------- Process + values ---------- */
+.process {
+  width: min(1372px, calc(100% - 48px));
+  margin: 285px auto 0;
+}
+
+.process img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1372 / 565;
+  object-fit: cover;
+}
+
+.values {
+  width: min(749px, calc(100% - 48px));
+  margin: 307px auto 0;
+  text-align: center;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+/* ---------- Testimonials ---------- */
+#testimonials {
+  margin-top: 200px;
+  width: min(var(--stage), 100%);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 0 var(--gutter);
+}
+
+.testimonial {
+  display: flex;
+  gap: 0;
+  height: 548px;
+  padding: 24px;
+  background: #3f1314;
+  border: 1px solid var(--border-11);
+  border-radius: 12px;
+}
+
+.testimonial__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.testimonial blockquote {
+  font-size: 40px;
+  line-height: 48px;
+  letter-spacing: -0.4px;
+  color: #fff;
+  font-feature-settings: 'cv09' 1, 'ss11' 1, 'calt' 0, 'liga' 0;
+  max-width: 732px;
+}
+
+.testimonial__name {
+  margin-top: 16px;
+  font-size: 20px;
+  line-height: 28px;
+  color: #cdd0d5;
+}
+
+.testimonial__img {
+  width: 500px;
+  height: 500px;
+  flex: none;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.reviews {
+  margin-top: 80px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.review {
+  border: 1px solid var(--border-11);
+  border-radius: 6px;
+}
+
+.review__top {
+  padding: 24px 20px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.review__top p,
+.review__name {
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: -0.084px;
+  color: #fff;
+  font-feature-settings: 'calt' 0, 'liga' 0;
+}
+
+.review__top p {
+  min-height: 100px;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+.review__bottom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+}
+
+.review__name {
+  font-weight: 500;
+}
+
+.avatar {
+  position: relative;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #fed04b;
+  flex: none;
+}
+
+.avatar__ill {
+  position: absolute;
+  left: 4.8%;
+  top: 12.5%;
+  width: 95.6%;
+  height: 105%;
+}
+
+.avatar__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  background: #eef1f4;
+}
+
+/* ---------- FAQ ---------- */
+.faq {
+  margin-top: 294px;
+  background: rgba(255, 255, 255, 0.07);
+  padding: 140px 24px 160px;
+}
+
+.faq h2 {
+  width: min(728px, 100%);
+  margin: 0 auto;
+  text-align: center;
+  font-weight: 500;
+  font-size: 48px;
+  line-height: 1.1;
+}
+
+.faq__list {
+  width: min(700px, 100%);
+  margin: 87px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq__item {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  color: #efefeb;
+  transition: background 0.2s;
+}
+
+.faq__item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.faq__q {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 23px 23px 24px;
+  text-align: left;
+  min-height: 84.8px;
+}
+
+.faq__star {
+  width: 12.29px;
+  margin-left: 8px;
+  font-size: 16px;
+  line-height: 20.8px;
+  letter-spacing: -0.4px;
+}
+
+.faq__label {
+  flex: 1;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 23.4px;
+  letter-spacing: -0.4px;
+}
+
+.faq__icon {
+  position: relative;
+  width: 16px;
+  height: 16px;
+  flex: none;
+  transition: transform 0.25s ease;
+}
+
+.faq__icon::before,
+.faq__icon::after {
+  content: '';
+  position: absolute;
+  background: rgba(239, 239, 235, 0.8);
+  border-radius: 10px;
+}
+
+.faq__icon::before {
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+}
+
+.faq__icon::after {
+  left: 7px;
+  top: 0;
+  width: 2px;
+  height: 16px;
+}
+
+.faq__item.is-open .faq__icon {
+  transform: rotate(45deg);
+}
+
+.faq__a {
+  padding: 0 23px 24px;
+  margin-top: -8px;
+  opacity: 0.8;
+  font-weight: 300;
+  font-size: 17px;
+  line-height: 25.2px;
+  letter-spacing: -0.32px;
+  display: flex;
+  flex-direction: column;
+  gap: 25.2px;
+}
+
+.faq__a[hidden] {
+  display: none;
+}
+
+/* ---------- Follow ---------- */
+.follow {
+  margin: 141px auto 0;
+  padding: 0 24px 140px;
+  width: min(856px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.follow__title {
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.5;
+  color: #fff;
+  text-transform: capitalize;
+}
+
+.follow__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+
+.follow__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.5;
+  transition: background 0.2s;
+}
+
+.follow__link:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* ---------- Responsive ---------- */
+
+/* ≥1024px: the 1440px design is scaled as a whole to the viewport width.
+   --zoom = viewport width / 1440 (set in main.jsx), so the page is always
+   exactly 1440 design-px wide and every element keeps its proportions. */
+@media (min-width: 1024px) {
+  .page {
+    zoom: var(--zoom, 1);
+  }
+}
+
+/* <1024px: reflowed tablet / mobile layouts at normal scale */
+@media (max-width: 1023px) {
+  :root {
+    --gutter: 40px;
+  }
+  .hero {
+    height: auto;
+    min-height: 854px;
+  }
+  .hero__stage {
+    width: 100%;
+    left: 0;
+    margin-left: 0;
+    min-height: 854px;
+    padding: 140px var(--gutter) 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 32px;
+  }
+  .hero__portrait {
+    left: 50%;
+    transform: translateX(-30%);
+    opacity: 0.6;
+  }
+  .hero__years,
+  .hero__tile,
+  .puzzle,
+  .hero__puzzle-btn {
+    display: none;
+  }
+  .hero__intro,
+  .hero__about,
+  .hero__resume {
+    position: relative;
+    left: auto;
+    top: auto;
+  }
+  .hero__about {
+    max-width: 420px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+  .why {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .why__img {
+    width: 100%;
+    max-width: 517px;
+  }
+  .testimonial {
+    height: auto;
+    flex-direction: column;
+    gap: 24px;
+  }
+  .testimonial__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .reviews {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --gutter: 20px;
+  }
+  .nav {
+    top: 16px;
+  }
+  .hero__title {
+    font-size: 44px;
+    letter-spacing: -1.2px;
+  }
+  .hero__intro {
+    width: 100%;
+  }
+  .marquee {
+    margin-top: 48px;
+  }
+  .marquee__fade {
+    width: 80px;
+  }
+  .showreel {
+    margin-top: 80px;
+  }
+  .card {
+    padding: 64px 24px 48px;
+  }
+  .project {
+    padding: 50px 0;
+  }
+  .project:first-child {
+    padding-top: 80px;
+  }
+  .project:last-child {
+    padding-bottom: 80px;
+  }
+  .project__head h2 {
+    white-space: normal;
+    font-size: 36px;
+  }
+  .gallery {
+    margin-top: 24px;
+  }
+  .shot--wide {
+    width: 300px;
+  }
+  .shot--narrow {
+    width: 220px;
+  }
+  .shot__img {
+    height: 240px;
+  }
+  .why__text {
+    width: 100%;
+  }
+  .why__text h2,
+  .values,
+  .faq h2 {
+    font-size: 36px;
+  }
+  .testimonial blockquote {
+    font-size: 28px;
+    line-height: 34px;
+  }
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+  .faq {
+    padding: 80px 16px;
+  }
+}
