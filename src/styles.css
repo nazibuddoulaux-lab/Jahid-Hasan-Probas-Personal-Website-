@@ -1940,11 +1940,10 @@ button {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 12px 24px;
+  padding: 11px 23px; /* 1px less than before, so the outline keeps the same size */
+  border: 1px solid #fff;
   border-radius: 999px;
-  background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
+  background: transparent;
   font-weight: 500;
   font-size: 16px;
   line-height: 1.5;
@@ -1952,24 +1951,18 @@ button {
 }
 
 .follow__link:hover {
-  background: var(--glass-bg-hover);
+  background: rgba(255, 255, 255, 0.08);
 }
 
 /* ---------- Glass buttons: a soft colour gradient flowing behind the frost ---------- */
-.follow__link {
-  position: relative;
-}
-
-.hero__resume,
-.follow__link {
+.hero__resume {
   isolation: isolate; /* keeps the gradient between the glass and the label */
   overflow: hidden;
 }
 
 /* a large square of the gradient, much bigger than the button, slowly turning and drifting
    so different colours keep sliding past behind the label */
-.hero__resume::before,
-.follow__link::before {
+.hero__resume::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -1999,8 +1992,7 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__resume::before,
-  .follow__link::before {
+  .hero__resume::before {
     animation: none;
   }
 }

@@ -2,7 +2,7 @@
 // Changing the CSS animation-duration on :hover would make the gradient jump to a new spot,
 // so instead we ramp the running animation's playback rate up and down smoothly.
 
-const BUTTONS = '.hero__resume, .follow__link'
+const BUTTONS = '.hero__resume'
 const HOVER_RATE = 4 // how much faster the gradient flows on hover
 const RAMP_MS = 600 // time to speed up / slow back down
 
