@@ -27,7 +27,9 @@ export default function Hero() {
         </div>
         {/* ≥1024px the portrait is drawn by the puzzle pieces; this copy is for the reflowed layouts */}
         <PortraitPuzzle />
-        <img className="hero__grid" src="/assets/hero-grid.svg" alt="" aria-hidden />
+        {/* 120px grid that runs on past the design edges, so it still covers the screen when the
+            hero is taller, shorter or wider than the 1440 × 854 design */}
+        <span className="hero__grid" aria-hidden />
 
         {TILES.map((t) => (
           <span className="hero__tile" key={`${t.left}-${t.top}`} style={t} aria-hidden />

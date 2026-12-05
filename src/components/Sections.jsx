@@ -166,8 +166,8 @@ export function PartnerCards() {
 }
 
 // Project gallery row: drag/scroll horizontally; starts at its first image, aligned with the title.
-function Gallery({ shots }) {
-  const ref = useRef(null)
+function Gallery({ shots, galleryRef }) {
+  const ref = galleryRef
 
   // mouse drag-to-scroll
   useEffect(() => {
@@ -206,7 +206,9 @@ function Gallery({ shots }) {
       <div className="gallery__track">
         {shots.map((s, i) => (
           <figure className={`shot shot--${s.size}`} key={i}>
-            <div className="shot__img" />
+            <div className="shot__img">
+              {s.src && <img src={s.src} alt={s.lead.replace(/\.$/, '')} loading="lazy" draggable={false} />}
+            </div>
             <figcaption>
               <span className="shot__lead">{s.lead}</span>
               {s.rest}
@@ -218,82 +220,250 @@ function Gallery({ shots }) {
   )
 }
 
-const INITIAL_PROJECTS = 3
+// Prev / next buttons (Figma 1405:7400): step the gallery one image at a time.
+// Prev is disabled at the start, next is disabled once the last image is in view.
+function GalleryNav({ galleryRef, label }) {
+  const [atStart, setAtStart] = useState(true)
+  const [atEnd, setAtEnd] = useState(false)
+  const anim = useRef({ raf: 0, to: null, end: 0 })
 
-function Project({ p, headingRef, reveal, style }) {
+  useEffect(() => () => cancelAnimationFrame(anim.current.raf), [])
+
+  useEffect(() => {
+    const el = galleryRef.current
+    if (!el) return
+    const update = () => {
+      const max = el.scrollWidth - el.clientWidth
+      setAtStart(el.scrollLeft <= 1)
+      setAtEnd(el.scrollLeft >= max - 1)
+    }
+    // the visitor grabbing or wheel-scrolling the gallery takes over from a running slide
+    const stopSlide = () => {
+      cancelAnimationFrame(anim.current.raf)
+      anim.current.to = null
+    }
+    update()
+    el.addEventListener('scroll', update, { passive: true })
+    el.addEventListener('pointerdown', stopSlide)
+    el.addEventListener('wheel', stopSlide, { passive: true })
+    const ro = new ResizeObserver(update)
+    ro.observe(el)
+    return () => {
+      el.removeEventListener('scroll', update)
+      el.removeEventListener('pointerdown', stopSlide)
+      el.removeEventListener('wheel', stopSlide)
+      ro.disconnect()
+    }
+  }, [galleryRef])
+
+  const go = (dir) => {
+    const el = galleryRef.current
+    const track = el.firstElementChild
+    const pad = parseFloat(getComputedStyle(track).paddingLeft) || 0
+    // scroll positions that line each image up with the case study title
+    const stops = [...track.children].map((shot) => shot.offsetLeft - pad)
+    const max = el.scrollWidth - el.clientWidth
+    // count from where a running slide is heading, so quick repeated clicks keep stepping
+    const sliding = anim.current.to !== null && performance.now() < anim.current.end
+    const x = sliding ? anim.current.to : el.scrollLeft
+    const next = dir > 0 ? stops.find((s) => s > x + 2) : [...stops].reverse().find((s) => s < x - 2)
+    const to = Math.min(max, Math.max(0, next ?? (dir > 0 ? max : 0)))
+    slideTo(el, to)
+  }
+
+  // ease-out slide: starts fast, then slows down gradually until it stops
+  const slideTo = (el, to) => {
+    cancelAnimationFrame(anim.current.raf)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.scrollLeft = to
+      return
+    }
+    const from = el.scrollLeft
+    const dist = to - from
+    const duration = Math.min(2000, 1450 + Math.abs(dist) * 0.3)
+    // cubic ease-out over a long time: a calm start that keeps easing off all the way to the stop
+    const easeOut = (t) => 1 - (1 - t) ** 3
+    const start = performance.now()
+    anim.current.to = to
+    anim.current.end = start + duration
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration)
+      el.scrollLeft = from + dist * easeOut(t)
+      if (t < 1) anim.current.raf = requestAnimationFrame(tick)
+      else anim.current.to = null
+    }
+    anim.current.raf = requestAnimationFrame(tick)
+  }
+
   return (
-    <section
-      className={`project${p.tinted ? ' project--tinted' : ''}${reveal ? ' project--reveal' : ''}`}
-      style={style}
-    >
-      <div className="project__head">
-        <div>
-          <h2 ref={headingRef} tabIndex={headingRef ? -1 : undefined}>
-            {p.title}
-          </h2>
-          <p>{p.description}</p>
+    <div className="gallery-nav">
+      <button type="button" className="gallery-nav__btn" onClick={() => go(-1)} disabled={atStart} aria-label={`Previous ${label} image`}>
+        <img src="/assets/icon-chevron-left.svg" alt="" width="16" height="16" />
+      </button>
+      <button type="button" className="gallery-nav__btn" onClick={() => go(1)} disabled={atEnd} aria-label={`Next ${label} image`}>
+        <img src="/assets/icon-chevron-right.svg" alt="" width="16" height="16" />
+      </button>
+    </div>
+  )
+}
+
+// Where each row's hover card sits. All cards stay on the right half of the list, clear of the
+// titles and tags on the left and the +/− icons on the far right; each one has its own small
+// offset and tilt so they look casually scattered (first spot = Figma 1405:10864).
+const PREVIEW_SPOTS = [
+  { x: 'calc(50% + 21px)', y: 22, rot: -4 },
+  { x: 'calc(50% + 150px)', y: 6, rot: 5 },
+  { x: 'calc(50% + 70px)', y: 30, rot: -2.5 },
+  { x: 'calc(50% + 175px)', y: 14, rot: 6 },
+  { x: 'calc(50% + 40px)', y: 0, rot: 3.5 },
+  { x: 'calc(50% + 125px)', y: 26, rot: -5.5 },
+  { x: 'calc(50% + 55px)', y: 10, rot: 4.5 },
+  { x: 'calc(50% + 160px)', y: 32, rot: -3.5 },
+  { x: 'calc(50% + 30px)', y: 4, rot: -6 },
+  { x: 'calc(50% + 100px)', y: 18, rot: 2 },
+]
+
+// One row of the case-study list. The row opens and closes the case study under it
+// (description, prev / next buttons and gallery).
+function CaseStudy({ p, i, open, onToggle }) {
+  const galleryRef = useRef(null)
+  const panelId = `case-${i}`
+  const previewRef = useRef(null)
+  const spot = PREVIEW_SPOTS[i % PREVIEW_SPOTS.length]
+  const previewStyle = { '--px': spot.x, '--py': `${spot.y}px`, '--rot': `${spot.rot}deg` }
+
+  // Place the hover card so it is always fully visible: inside the case-study list AND on screen
+  // (below the top bar, above the bottom edge). It starts from its scattered spot and, when that
+  // doesn't fit, slides towards the free space. Re-run while scrolling so it never gets cut off.
+  const scrollWatch = useRef(null)
+
+  const placePreview = () => {
+    const card = previewRef.current
+    const bar = card?.parentElement
+    const list = bar?.closest('.work')
+    if (!card || !list || !card.offsetHeight) return
+    const zoom = card.currentCSSZoom || 1
+    const barTop = bar.getBoundingClientRect().top
+    const rel = (screenY) => (screenY - barTop) / zoom // screen px → px relative to this row
+    const M = 24 // room for the tilt and shadow
+    const h = card.offsetHeight
+
+    const listRect = list.getBoundingClientRect()
+    const listTop = rel(listRect.top) + M
+    const listBottom = rel(listRect.bottom) - parseFloat(getComputedStyle(list).paddingBottom) - M
+    const nav = document.querySelector('.nav')
+    const viewTop = rel(nav ? nav.getBoundingClientRect().bottom : 0) + M
+    const viewBottom = rel(window.innerHeight) - M
+
+    const lo = Math.max(listTop, viewTop)
+    const hi = Math.min(listBottom, viewBottom) - h
+    let y
+    if (viewBottom - viewTop < h) {
+      y = (viewTop + viewBottom - h) / 2 // screen shorter than the card: centre it
+    } else if (hi < lo) {
+      // too little of the list is on screen to hold the card: stay fully on screen, as close
+      // to the list as possible
+      const nearList = listTop > viewTop ? listTop : listBottom - h
+      y = Math.min(viewBottom - h, Math.max(viewTop, nearList))
+    } else {
+      y = Math.min(hi, Math.max(lo, spot.y)) // slide towards the free space
+    }
+    card.style.setProperty('--py', `${Math.round(y)}px`)
+  }
+
+  const onEnter = () => {
+    placePreview()
+    if (scrollWatch.current) return
+    let frame = 0
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(() => ((frame = 0), placePreview()))
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    scrollWatch.current = () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', onScroll)
+    }
+  }
+
+  const onLeave = () => {
+    scrollWatch.current?.()
+    scrollWatch.current = null
+  }
+
+  useEffect(() => () => scrollWatch.current?.(), [])
+
+  return (
+    <section className={`case${open ? ' is-open' : ''}`}>
+      <h2 className="case__bar">
+        <button type="button" className="case__toggle" aria-expanded={open} aria-controls={panelId} onClick={onToggle} onPointerEnter={onEnter} onPointerLeave={onLeave}>
+          <span className="case__title">{p.title}</span>
+          <span className="case__tag">{p.tag}</span>
+          <span className="case__icon" aria-hidden />
+        </button>
+        {/* hover picture; projects without one yet show a placeholder card */}
+        {p.preview ? (
+          <img ref={previewRef} className="case__preview" src={p.preview} alt="" aria-hidden loading="lazy" style={previewStyle} />
+        ) : (
+          <span ref={previewRef} className="case__preview case__preview--placeholder" aria-hidden style={previewStyle} />
+        )}
+      </h2>
+      <div className="case__panel" id={panelId} inert={open ? undefined : ''}>
+        <div className="case__panel-inner">
+          <div className="project__head">
+            <div>
+              <p>{p.description}</p>
+            </div>
+            <GalleryNav galleryRef={galleryRef} label={p.title} />
+          </div>
+          <Gallery shots={p.shots} galleryRef={galleryRef} />
         </div>
-        <span className="tag">{p.tag}</span>
       </div>
-      <Gallery shots={p.shots} />
     </section>
   )
 }
 
-// First 3 case studies, then "Show More" reveals the rest.
+// Case studies as an accordion list (Figma 1405:9259): every row starts closed.
 export function Work() {
-  const [expanded, setExpanded] = useState(false)
-  const firstNewRef = useRef(null)
+  const [open, setOpen] = useState(() => new Set())
   const rootRef = useRef(null)
-  const visible = expanded ? projects : projects.slice(0, INITIAL_PROJECTS)
 
-  // Once the whole case-study list has scrolled out of view, fold it back to the first 3 so it's
-  // in its starting state (with Show More) when the visitor comes back. If the list is above the
-  // screen, shift the scroll position by the height it lost so the page doesn't jump.
+  const toggle = (i) =>
+    setOpen((prev) => {
+      const next = new Set(prev)
+      next.has(i) ? next.delete(i) : next.add(i)
+      return next
+    })
+
+  // Once the whole list has scrolled out of view, close every case study so the section is back
+  // in its starting state when the visitor returns. If the list is above the screen, shift the
+  // scroll position by the height it lost so the page doesn't jump.
   useEffect(() => {
-    if (!expanded) return
+    if (open.size === 0) return
     const el = rootRef.current
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) return
       const above = e.boundingClientRect.bottom <= 0
       const before = el.getBoundingClientRect().height
       const y = window.scrollY
-      flushSync(() => setExpanded(false))
+      el.classList.add('is-resetting') // close instantly, without the open/close animation
+      flushSync(() => setOpen(new Set()))
       if (above) {
         // set from the saved position: some browsers already re-anchor the scroll on their own
         const lost = before - el.getBoundingClientRect().height
         window.scrollTo({ top: y - lost, behavior: 'instant' })
       }
+      requestAnimationFrame(() => el.classList.remove('is-resetting'))
     })
     // (its first report comes right away, while the list is still on screen, and is ignored)
     io.observe(el)
     return () => io.disconnect()
-  }, [expanded])
-
-  const showMore = () => {
-    setExpanded(true)
-    // keyboard / screen-reader users land on the first newly shown case study
-    requestAnimationFrame(() => firstNewRef.current?.focus({ preventScroll: true }))
-  }
+  }, [open])
 
   return (
-    <div id="work" ref={rootRef} className={expanded ? 'work is-expanded' : 'work'}>
-      {visible.map((p, i) => (
-        <Project
-          key={p.title + i}
-          p={p}
-          reveal={i >= INITIAL_PROJECTS}
-          style={i >= INITIAL_PROJECTS ? { '--i': i - INITIAL_PROJECTS } : undefined}
-          headingRef={i === INITIAL_PROJECTS ? firstNewRef : undefined}
-        />
+    <div id="work" ref={rootRef} className="work">
+      {projects.map((p, i) => (
+        <CaseStudy key={p.title} p={p} i={i} open={open.has(i)} onToggle={() => toggle(i)} />
       ))}
-      {!expanded && projects.length > INITIAL_PROJECTS && (
-        <div className="work__more">
-          <button type="button" className="btn-outline" onClick={showMore} aria-expanded="false">
-            Show More
-          </button>
-        </div>
-      )}
     </div>
   )
 }

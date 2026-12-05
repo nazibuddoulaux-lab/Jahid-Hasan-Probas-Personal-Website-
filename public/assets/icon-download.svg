@@ -1,6 +1,6 @@
 <svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="19.5004" height="17.5" viewBox="0 0 19.5004 17.5" fill="none" xmlns="http://www.w3.org/2000/svg">
 <g id="elements">
-<path id="Vector 4232" d="M0.750204 10.75L0.984049 11.4126C1.8942 13.9913 2.34928 15.2807 3.38762 16.0154C4.42596 16.75 5.7933 16.75 8.52797 16.75H10.9724C13.7071 16.75 15.0744 16.75 16.1128 16.0154C17.1511 15.2807 17.6062 13.9913 18.5164 11.4126L18.7502 10.75" stroke-width="1.5" stroke-linecap="round" stroke="#E25A30"/>
-<path id="Vector" d="M9.7502 10.75V0.75M9.7502 10.75C9.04998 10.75 7.74173 8.7557 7.2502 8.25M9.7502 10.75C10.4504 10.75 11.7587 8.7557 12.2502 8.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#E25A30"/>
+<path id="Vector 4232" d="M0.750204 10.75L0.984049 11.4126C1.8942 13.9913 2.34928 15.2807 3.38762 16.0154C4.42596 16.75 5.7933 16.75 8.52797 16.75H10.9724C13.7071 16.75 15.0744 16.75 16.1128 16.0154C17.1511 15.2807 17.6062 13.9913 18.5164 11.4126L18.7502 10.75" stroke-width="1.5" stroke-linecap="round" stroke="white"/>
+<path id="Vector" d="M9.7502 10.75V0.75M9.7502 10.75C9.04998 10.75 7.74173 8.7557 7.2502 8.25M9.7502 10.75C10.4504 10.75 11.7587 8.7557 12.2502 8.25" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
 </g>
 </svg>

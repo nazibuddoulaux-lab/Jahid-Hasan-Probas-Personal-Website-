@@ -19,25 +19,45 @@ const shot = (size) => ({
   rest: size === 'wide' ? CAPTION_LONG : CAPTION_SHORT,
 })
 
-const project = (title, layout, tinted) => ({
+const project = (title, tag, layout) => ({
   title,
+  tag,
   description: LOREM,
-  tag: 'Data Scientist Platform',
-  tinted,
   shots: layout.map(shot),
 })
 
+// IPDC deposit portal (Figma 1405:5648): real screens and captions
+const IPDC = '/assets/work/ipdc/'
+const ipdc = {
+  ...project('IPDC', 'Fintech Platform', []),
+  preview: IPDC + '03-mobile-schemes.jpg',
+  shots: [
+    ['wide', '01-portal.jpg', 'Every product, one screen.', ' The portal opens on IPDC’s savings and loan products, with the customer’s running schemes listed just below, so checking an existing plan or starting a new one is only a click away.'],
+    ['wide', '02-journey-map.png', 'Mapping the journey first.', ' Before drawing any screen, we charted every path from login to activation, including OTP checks, the three-part application and payment, to spot where people were most likely to drop off.'],
+    ['narrow', '03-mobile-schemes.jpg', 'Built for small screens too.', ' Customers can follow their active schemes and upcoming installments from their phone, with nothing cut from the desktop view.'],
+    ['wide', '04-campaign.jpg', 'Campaign visuals for launch.', ' Alongside the product, a set of social and display creatives in IPDC’s pink invites people to open a deposit account online instead of queuing at a branch, each one leading straight into the sign-up flow.'],
+    ['wide', '05-application.png', 'Applying, one step at a time.', ' The application is broken into amount and branch, personal details and a final review. A progress bar keeps people oriented, and drafts are kept automatically if they step away.'],
+    ['narrow', '06-sponsored.jpg', 'Sponsored posts in context.', ' Promotions set up by the IPDC team appear inside the customer portal, right where users are already browsing products.'],
+    ['wide', '07-dashboard.png', 'A control room for IPDC.', ' The internal dashboard brings user counts, revenue, popular schemes and recent activity into one view, and lets staff launch sponsored content and push alerts for a chosen audience.'],
+    ['narrow', '08-confirmation.jpg', 'A clear finish line.', ' Once payment goes through, a confirmation screen welcomes the customer and lays out the new scheme with its installment schedule.'],
+    ['wide', '09-profile-forms.png', 'Less typing, fewer mistakes.', ' Profile data carries over on its own. Nominee info, ID documents and FATCA answers each get a separate tab, with bilingual name fields, camera or file upload and quick Yes/No switches.'],
+    ['narrow', '10-mobile-apply.jpg', 'Open a deposit on the go.', ' The mobile layout keeps the whole application within thumb reach, so customers can start a new account wherever they are.'],
+  ].map(([size, file, lead, rest]) => ({ size, src: IPDC + file, lead, rest })),
+}
+
+// Case studies (list design: Figma 1405:9259); tags as in the design
 export const projects = [
-  project('UBIX Platform Design', LAYOUT_A, false),
-  project('UBIX IMU', LAYOUT_B, true),
-  project('UBIX OASIS', LAYOUT_B, true),
-  project('HeartStamp Platform Design', LAYOUT_A, false),
-  project('HeartStamp iOS Design', LAYOUT_B, true),
-  project('NeuroGym - Brain-A-Thon', LAYOUT_B, true),
-  project('Innercise mobile app', LAYOUT_B, true),
-  project('IPDC', LAYOUT_B, true),
-  project('Prime Bank', LAYOUT_B, true),
-  project('Guidally eSim', LAYOUT_B, true),
+  // preview: the picture that pops up while hovering the row (Figma 1405:10864)
+  { ...project('UBIX Platform Design', 'Data Scientist Platform', LAYOUT_A), preview: '/assets/work/ubix/platform-preview.jpg' },
+  project('UBIX IMU', 'Data Scientist Platform', LAYOUT_B),
+  project('UBIX OASIS', 'Data Scientist Platform', LAYOUT_B),
+  project('HeartStamp Platform Design', 'Data Scientist Platform', LAYOUT_A),
+  project('HeartStamp iOS Design', 'Greetings Card Platform', LAYOUT_B),
+  project('NeuroGym - Brain-A-Thon', 'brain-training Platform', LAYOUT_B),
+  project('Innercise mobile app', 'Brain-training app', LAYOUT_B),
+  ipdc,
+  project('Prime Bank', 'Fintech Platform', LAYOUT_B),
+  project('Guidally eSim', 'Website Design', LAYOUT_B),
 ]
 
 export const partnerCards = [

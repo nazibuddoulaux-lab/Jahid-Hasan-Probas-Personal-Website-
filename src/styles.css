@@ -81,7 +81,7 @@ button {
 /* ---------- Nav ---------- */
 .nav {
   position: fixed;
-  top: 40px;
+  top: 20px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 50;
@@ -90,11 +90,18 @@ button {
   align-items: center;
 }
 
+/* Frosted glass shared by the top bar and every button on the page */
+:root {
+  --glass-bg: rgba(255, 255, 255, 0.2);
+  --glass-bg-hover: rgba(255, 255, 255, 0.28);
+  --glass-blur: blur(12px);
+}
+
 .nav__pill,
 .nav__round {
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   border-radius: 40px;
   display: flex;
   align-items: center;
@@ -250,10 +257,16 @@ button {
 
 .hero__grid {
   position: absolute;
-  left: 0;
-  top: 0;
-  width: 1440px;
-  height: 1450px;
+  /* 20 cells past every edge; lines at x = 120n and y = 133 + 120n, like the design */
+  left: -2400px;
+  top: -2400px;
+  width: calc(100% + 4800px);
+  height: calc(100% + 4800px);
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 120px 120px;
+  background-position: 0 13px;
   pointer-events: none;
 }
 
@@ -517,20 +530,19 @@ button {
   justify-content: center;
   gap: 10px;
   padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(2.65px);
-  -webkit-backdrop-filter: blur(2.65px);
+  border: 0;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   font-size: 18px;
   line-height: 1.5;
   white-space: nowrap;
-  transition: background 0.2s, border-color 0.2s;
+  transition: background 0.2s;
 }
 
 .hero__resume:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: var(--glass-bg-hover);
 }
 
 .hero__resume-icon {
@@ -955,93 +967,204 @@ button {
   color: #8c8c8c;
 }
 
-/* ---------- Work / projects ---------- */
-#work {
-  margin-top: 40px; /* + the project's 120px top padding = 160px from the cards to the first title */
+/* ---------- Work: case-study accordion (Figma 1405:9259) ---------- */
+.work {
+  margin-top: 120px; /* 120px below the partner cards */
+  padding-bottom: 120px; /* and 120px before Why Me */
 }
 
-.project {
-  /* 100px between case studies: 50px under one + 50px over the next, so when neighbours have
-     different backgrounds the space splits evenly across the colour change */
-  padding: 50px 0;
+@media (min-width: 1024px) {
+  .work {
+    --gutter: 48px; /* the list spans 1344px of the 1440px design */
+  }
 }
 
-/* outer edges of the list keep their original breathing room */
-.project:first-child {
-  padding-top: 120px;
+/* the divider lines: one above every row, plus one closing the list */
+.case__bar,
+.work::after {
+  display: block;
+  width: min(calc(var(--stage) - 2 * var(--gutter)), calc(100% - 2 * var(--gutter)));
+  margin: 0 auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.45);
 }
 
-.project:last-child {
-  padding-bottom: 120px;
+.work::after {
+  content: '';
 }
 
-/* once every case study is showing, keep 120px before the Why Me section */
-.work.is-expanded {
-  padding-bottom: 120px;
-}
-
-/* "Show More" after the first 3 case studies (same look as Download Resume, no icon) */
-.work__more {
-  display: flex;
-  justify-content: center;
-  padding: 50px var(--gutter) 120px; /* 50 + the case study's 50 above = 100px, like between case studies */
-}
-
-.btn-outline {
-  width: 213px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(2.65px);
-  -webkit-backdrop-filter: blur(2.65px);
-  color: inherit;
+.case__bar {
+  position: relative;
   font: inherit;
-  font-size: 18px;
-  line-height: 1.5;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s, border-color 0.2s;
 }
 
-.btn-outline:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.3);
+/* Hover preview (Figma 1405:10864): a 433 × 562 picture card floating over the rows beneath.
+   Its spot and tilt come from PREVIEW_SPOTS in Sections.jsx. Only on devices with a real pointer. */
+.case__preview {
+  display: none;
 }
 
-.btn-outline:focus-visible {
-  outline: 2px solid rgba(255, 255, 255, 0.6);
-  outline-offset: 2px;
-}
-
-/* newly revealed case studies rise in gently, one after another */
-.project--reveal {
-  animation: project-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  animation-delay: calc(min(var(--i, 0), 3) * 0.08s);
-}
-
-.project h2:focus {
-  outline: none;
-}
-
-@keyframes project-in {
-  from {
+@media (hover: hover) and (min-width: 1024px) {
+  .case__preview {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    left: var(--px, calc(50% + 21px));
+    top: var(--py, 22px);
+    width: 433px;
+    height: 562px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 10px 30px 60px 10px rgba(0, 0, 0, 0.2);
+    pointer-events: none;
     opacity: 0;
-    transform: translateY(24px);
+    /* rises in and settles into its own tilt */
+    transform: translateY(16px) scale(0.96) rotate(calc(var(--rot, 0deg) - 3deg));
+    transition: opacity 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+      top 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .case__preview--placeholder {
+    background: var(--placeholder);
+  }
+
+  .case:not(.is-open) .case__toggle:hover + .case__preview {
+    opacity: 1;
+    transform: rotate(var(--rot, 0deg));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project--reveal {
-    animation: none;
+  .case__preview {
+    transform: rotate(var(--rot, 0deg));
+    transition: opacity 0.2s ease;
   }
 }
 
-.project--tinted {
-  background: rgba(255, 255, 255, 0.07);
+.case__toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 44px 0;
+  text-align: left;
+  cursor: pointer;
+  transition: padding-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* open case study (Figma 1405:10730): title row → 24px → description → 40px → gallery → 44px →
+   next line */
+.case.is-open .case__toggle {
+  padding-bottom: 24px;
+}
+
+.case__toggle:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 4px;
+}
+
+.case__title {
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+  color: var(--text);
+  transition: opacity 0.2s;
+}
+
+.case__tag {
+  flex: none;
+  padding: 10px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.31);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+/* + that turns into − while the case study is open */
+.case__icon {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case__icon::before,
+.case__icon::after {
+  content: '';
+  position: absolute;
+  border-radius: 10px;
+  background: rgba(239, 239, 235, 0.8);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case__icon::before {
+  left: 0;
+  top: 7px;
+  width: 16px;
+  height: 2px;
+}
+
+.case__icon::after {
+  left: 7px;
+  top: 0;
+  width: 2px;
+  height: 16px;
+}
+
+/* open: the plus turns a quarter-and-a-bit into a cross (×) */
+.case.is-open .case__icon {
+  transform: rotate(45deg);
+}
+
+.case__toggle:hover .case__icon::before,
+.case__toggle:hover .case__icon::after {
+  background: #fff;
+}
+
+/* open / close: the panel's height eases between 0 and its content */
+.case__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case.is-open .case__panel {
+  grid-template-rows: 1fr;
+}
+
+.case__panel-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease, padding-bottom 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case.is-open .case__panel-inner {
+  padding-bottom: 44px;
+  opacity: 1;
+}
+
+.work.is-resetting .case__toggle,
+.work.is-resetting .case__panel,
+.work.is-resetting .case__panel-inner,
+.work.is-resetting .case__icon {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .case__toggle,
+  .case__panel,
+  .case__panel-inner,
+  .case__icon,
+  .case__icon::before,
+  .case__icon::after {
+    transition: none;
+  }
 }
 
 .project__head {
@@ -1049,24 +1172,16 @@ button {
   margin: 0 auto;
   padding: 0 var(--gutter);
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: flex-end;
+  justify-content: space-between;
   gap: 24px;
 }
 
-.project__head > div {
+.project__head > div:first-child {
   max-width: 504px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-}
-
-.project__head h2 {
-  font-weight: 500;
-  font-size: 48px;
-  line-height: 1.1;
-  color: var(--text);
-  white-space: nowrap;
 }
 
 .project__head p {
@@ -1075,19 +1190,44 @@ button {
   color: var(--text-57);
 }
 
-.tag {
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.31);
-  border-radius: 8px;
-  padding: 12px 20px;
-  font-size: 14px;
-  line-height: 10px;
-  color: var(--text);
-  white-space: nowrap;
+/* prev / next buttons, bottom-right of the case study heading */
+.gallery-nav {
+  display: flex;
+  gap: 12px;
+  flex: none;
+}
+
+.gallery-nav__btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #fff;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  cursor: pointer;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.gallery-nav__btn:hover:not(:disabled) {
+  background: var(--glass-bg-hover);
+}
+
+.gallery-nav__btn:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.gallery-nav__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
 }
 
 .gallery {
-  margin-top: 44px; /* tag → gallery: half of the design's 88px */
+  margin-top: 40px; /* description → gallery */
   overflow-x: auto;
   scrollbar-width: none;
   cursor: grab;
@@ -1130,6 +1270,14 @@ button {
   height: 389px;
   border-radius: 12px;
   background: var(--placeholder);
+  overflow: hidden;
+}
+
+.shot__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
 }
 
 .shot figcaption {
@@ -1793,9 +1941,10 @@ button {
   align-items: center;
   gap: 8px;
   padding: 12px 24px;
-  border-radius: 100px;
-  background: rgba(255, 255, 255, 0.13);
-  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
   font-weight: 500;
   font-size: 16px;
   line-height: 1.5;
@@ -1803,7 +1952,57 @@ button {
 }
 
 .follow__link:hover {
-  background: rgba(255, 255, 255, 0.22);
+  background: var(--glass-bg-hover);
+}
+
+/* ---------- Glass buttons: a soft colour gradient flowing behind the frost ---------- */
+.follow__link {
+  position: relative;
+}
+
+.hero__resume,
+.follow__link {
+  isolation: isolate; /* keeps the gradient between the glass and the label */
+  overflow: hidden;
+}
+
+/* a large square of the gradient, much bigger than the button, slowly turning and drifting
+   so different colours keep sliding past behind the label */
+.hero__resume::before,
+.follow__link::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: max(220%, 160px);
+  aspect-ratio: 1;
+  margin-left: calc(max(220%, 160px) / -2);
+  translate: 0 -50%;
+  background: url('/assets/button-gradient.jpg') center / cover;
+  opacity: 0.6;
+  filter: blur(6px) saturate(1.1);
+  pointer-events: none;
+  will-change: transform;
+  animation: glass-gradient 16s linear infinite;
+}
+
+@keyframes glass-gradient {
+  /* the gradient's centre circles around the button, so its yellow, pink, green and blue
+     edges take turns passing behind the label */
+  0% {
+    transform: rotate(0deg) translateX(30%) rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg) translateX(30%) rotate(-200deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__resume::before,
+  .follow__link::before {
+    animation: none;
+  }
 }
 
 /* ---------- Responsive ---------- */
@@ -1815,6 +2014,15 @@ button {
   .page {
     zoom: var(--zoom, 1);
   }
+  /* the hero always fills exactly one screen (values from main.jsx) */
+  .hero {
+    height: calc(var(--screen-h, 854) * 1px);
+  }
+  .hero__stage {
+    height: 854px;
+    transform: translateY(calc(var(--hero-shift, 0) * 1px)) scale(var(--hero-scale, 1));
+    transform-origin: 50% 0;
+  }
 }
 
 /* <1024px: reflowed tablet / mobile layouts at normal scale */
@@ -1822,16 +2030,17 @@ button {
   :root {
     --gutter: 40px;
   }
+  /* exactly one screen tall (svh: the height with the browser bars showing) */
   .hero {
-    height: auto;
-    min-height: 854px;
+    height: 100vh;
+    height: 100svh;
   }
   .hero__stage {
     width: 100%;
     left: 0;
     margin-left: 0;
-    min-height: 854px;
-    padding: 140px var(--gutter) 80px;
+    height: 100%;
+    padding: max(96px, 14svh) var(--gutter) max(40px, 8svh);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -1893,12 +2102,42 @@ button {
   }
 }
 
+/* short landscape screens (phones turned sideways): headline on the left, text + button on the
+   right, so the hero still fits in one screen */
+@media (max-width: 1023px) and (max-height: 600px) and (orientation: landscape) {
+  .hero__stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    align-content: end;
+    align-items: end;
+    column-gap: 32px;
+    row-gap: 16px;
+    padding: 72px var(--gutter) 28px;
+  }
+  .hero__intro {
+    grid-row: 1 / span 2;
+    width: auto;
+  }
+  .hero__title {
+    font-size: clamp(28px, 9svh, 40px);
+    letter-spacing: -1px;
+  }
+  .hero__about {
+    font-size: 14px;
+  }
+  .hero__resume {
+    font-size: 16px;
+    padding: 9px 12px;
+  }
+}
+
 @media (max-width: 640px) {
   :root {
     --gutter: 20px;
   }
   .nav {
-    top: 16px;
+    top: 8px;
   }
   .hero__title {
     font-size: 44px;
@@ -1919,18 +2158,13 @@ button {
   .card {
     padding: 64px 24px 48px;
   }
-  .project {
-    padding: 50px 0;
+  .case__title {
+    font-size: 24px;
   }
-  .project:first-child {
-    padding-top: 80px;
-  }
-  .project:last-child {
-    padding-bottom: 80px;
-  }
-  .project__head h2 {
-    white-space: normal;
-    font-size: 36px;
+  .case__toggle {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+    padding: 28px 0;
   }
   .gallery {
     margin-top: 24px;
