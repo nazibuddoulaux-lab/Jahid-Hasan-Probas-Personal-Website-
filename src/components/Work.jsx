@@ -4,7 +4,7 @@ import { work } from '../data.js'
 function Case({ item, children }) {
   return (
     <article className={`case case--${item.id}`} id={item.id}>
-      <div className="case__media">
+      <div className="case__media reveal reveal--block">
         <img className="case__photo" src={item.image} alt={item.title} />
         {children}
       </div>

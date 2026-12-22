@@ -7,7 +7,7 @@ export default function Help() {
       <RevealText className="heading">How Can I Help You</RevealText>
       <div className="help__list">
         {services.map((s) => (
-          <article className={`service service--${s.id}`} key={s.id}>
+          <article className={`service service--${s.id} reveal reveal--block`} key={s.id}>
             <div className="service__body">
               <h3 className="service__title reveal">{s.title}</h3>
               <p className="service__text reveal">{s.text}</p>

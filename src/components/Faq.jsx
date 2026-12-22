@@ -7,7 +7,7 @@ export default function Faq() {
   return (
     <section className="faq container" id="faq">
       <RevealText className="display">Kind words from the people I’ve built products with.</RevealText>
-      <div className="faq__list">
+      <div className="faq__list reveal reveal--block">
         {faqs.map((f, i) => {
           const isOpen = open === i
           return (

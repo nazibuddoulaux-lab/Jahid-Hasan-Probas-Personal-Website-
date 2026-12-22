@@ -41,6 +41,8 @@
   --invert: 1; /* turns the white logo and icon files black */
   --gutter: 60px;
   --section: 160px;
+  --hero-gap: 280px; /* nav to hero text (Figma: 260px, plus 20px) */
+  --nav-space: 118px; /* where jump links stop, so the fixed nav doesn't cover the section */
   transition-property: --bg, --card, --footer, --text, --text-strong, --text-soft, --cream, --muted, --lime, --signature, --card-line, --faq, --faq-line, --faq-icon, --invert;
   transition-duration: var(--theme-fade);
   transition-timing-function: ease-in-out;
@@ -67,7 +69,7 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
-html { background: var(--bg); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { background: var(--bg); scroll-behavior: smooth; scroll-padding-top: var(--nav-space); -webkit-text-size-adjust: 100%; }
 body {
   background: var(--bg);
   color: var(--text);
@@ -101,7 +103,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Nav ---------- */
 .nav {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-  max-width: 1440px; margin-inline: auto; padding: 24px 59px 0 63px;
+  /* Stays at the top while scrolling. The bottom padding is cancelled by the margin, so the layout below doesn't move. */
+  position: sticky; top: -11px; z-index: 10;
+  --side: max(0px, (100% - 1440px) / 2);
+  padding: 24px calc(var(--side) + 59px) 13px calc(var(--side) + 63px); margin-bottom: -13px;
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
 .nav__logo { font-family: 'Gambarino', serif; font-size: 32px; line-height: 1.2; justify-self: start; white-space: nowrap; }
 .nav__links { display: flex; gap: 12px; margin-right: 4px; }
@@ -109,19 +116,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav .btn { justify-self: end; }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: 280px; scroll-margin-top: -180px; } /* Figma: 260px, plus 20px */
+.hero { padding-top: var(--hero-gap); scroll-margin-top: calc(-1 * var(--hero-gap)); }
 .hero h1 { max-width: 823px; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
 .hero__resume { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 1.2; transition: opacity .2s; }
 
 /* ---------- Featured work + How can I help you ---------- */
 .work-layout { display: grid; grid-template-columns: minmax(0, 896fr) minmax(0, 336fr); column-gap: 88px; align-items: start; margin-top: var(--section); }
-.work { scroll-margin-top: 40px; }
 .work .heading { margin-bottom: 40px; }
 .work__pair { display: grid; grid-template-columns: minmax(0, 424fr) minmax(0, 448fr); gap: 24px; align-items: start; margin-top: 51px; }
 .work .work__ubix-heading { max-width: 447px; margin: 120px 0 24px; color: var(--text-strong); }
 
-.case { scroll-margin-top: 40px; }
 .case__media { position: relative; overflow: hidden; aspect-ratio: 896 / 593; margin-bottom: 16px; }
 .case--ipdc .case__media { aspect-ratio: 424 / 361; }
 .case--healio .case__media { aspect-ratio: 448 / 502; }
@@ -214,14 +219,26 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .footer a[href]:not(.footer__title):hover { --hover: 100%; }
 }
 
-/* ---------- Text animation (useReveal.js) ---------- */
+/* ---------- Case study image hover: zoom inside the frame, which clips the overflow ---------- */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .case__media img { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+  .case__media:hover img { scale: 1.1; }
+  /* This photo is cropped off-centre: zoom from the middle of the frame, not of the photo */
+  .case--innercise .case__photo { transform-origin: 50% 52.8%; }
+}
+
+/* ---------- Text and scroll animation (useReveal.js) ---------- */
 .reveal-text__word, .reveal-text__word > span { display: inline-block; }
 .reveal-text__word { clip-path: inset(-0.1em -0.1em -0.22em); } /* the edge the words rise from, with room for g, p, y */
 @media (prefers-reduced-motion: no-preference) {
   .reveal-text__word > span { transform: translateY(130%); }
   .reveal-text.is-in .reveal-text__word > span { transform: none; transition: transform .9s cubic-bezier(.22, 1, .36, 1) var(--delay, 0ms); }
-  .reveal { opacity: 0; transform: translateY(18px); }
+  .reveal { opacity: 0; transform: translateY(var(--rise, 18px)); }
   .reveal.is-in { opacity: 1; transform: none; transition: opacity .7s ease-out var(--after, 80ms), transform .9s cubic-bezier(.22, 1, .36, 1) var(--after, 80ms); }
+  /* Images, cards and the FAQ list: a slightly longer, slower rise than the text */
+  .reveal--block { --rise: 40px; }
+  .reveal--block .reveal { --rise: 18px; }
+  .reveal--block.is-in { transition-duration: .9s, 1.2s; }
   .hero__actions { --after: 420ms; }
   .case__text, .service__text { --after: 160ms; }
   .service__link { --after: 240ms; }
@@ -230,9 +247,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Smaller screens (not in the Figma file: the same design, stacked) ---------- */
 @media (max-width: 1280px) {
-  :root { --gutter: 40px; --section: 120px; }
+  :root { --gutter: 40px; --section: 120px; --hero-gap: 200px; }
   .nav { padding-inline: 40px; }
-  .hero { padding-top: 200px; }
   .work-layout { column-gap: 48px; }
   .teams__heading { width: auto; flex: 1; }
   .teams__wall { width: 54%; }
@@ -249,16 +265,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .testimonials__heading { min-height: 0; }
 }
 @media (max-width: 760px) {
-  :root { --gutter: 20px; --section: 88px; }
+  :root { --gutter: 20px; --section: 88px; --hero-gap: 116px; --nav-space: 130px; }
   .display { font-size: 34px; }
   .testimonials__heading br { display: none; } /* too narrow for the fixed break: wrap naturally */
   .heading { font-size: 26px; }
-  .nav { grid-template-columns: 1fr auto; row-gap: 12px; padding: 16px 20px 0; }
+  .nav { grid-template-columns: 1fr auto; top: -8px; row-gap: 0; padding: 16px 20px 2px; margin-bottom: 10px; }
   .nav__logo { font-size: 28px; }
   .nav__links { order: 3; grid-column: 1 / -1; gap: 4px; margin-left: -10px; }
   .nav__links a, .btn, .hero__resume { font-size: 16px; }
   .nav .btn { padding: 11px 18px; }
-  .hero { padding-top: 116px; }
   .work .heading, .testimonials__heading { margin-bottom: 24px; }
   .work__pair { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 40px; }
   .work .work__ubix-heading { margin: 72px 0 24px; }

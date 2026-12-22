@@ -14,7 +14,7 @@ export default function Teams() {
   return (
     <section className="teams container">
       <RevealText className="heading teams__heading">A few of the teams I've had the chance to work with.</RevealText>
-      <div className="teams__wall">
+      <div className="teams__wall reveal reveal--block">
         {logos.map((logo) => (
           <div key={logo.name} role="img" aria-label={logo.name} className="teams__logo">
             {logo.parts.map(([file, x, y, w, h, blend]) => (

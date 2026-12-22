@@ -36,7 +36,7 @@ export default function Testimonials() {
         <RevealText className="display testimonials__heading">
           {'Kind words from the people\nI’ve built products with.'}
         </RevealText>
-        <figure className="feature">
+        <figure className="feature reveal reveal--block">
           <div className="feature__body">
             <blockquote className="reveal">{featuredQuote.text}</blockquote>
             <figcaption className="reveal">
@@ -49,7 +49,7 @@ export default function Testimonials() {
           </div>
         </figure>
       </div>
-      <div className="quotes" tabIndex={0} role="group" aria-label="More testimonials">
+      <div className="quotes reveal reveal--block" tabIndex={0} role="group" aria-label="More testimonials">
         <div className="quotes__track">
           {COPIES.map((c) => (
             <div className="quotes__set" key={c} aria-hidden={c > 0 || undefined}>

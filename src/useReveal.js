@@ -19,7 +19,7 @@ function staggerLines(heading) {
   })
 }
 
-// Plays the text animations once, when each piece of text scrolls into view.
+// Plays the scroll animations once, when each piece of text, image or card scrolls into view.
 export default function useReveal() {
   useEffect(() => {
     let stopped = false
