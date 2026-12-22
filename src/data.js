@@ -47,7 +47,7 @@ const CONCEPT =
   'From initial concept to final design, they were instrumental in shaping a cohesive, user-friendly platform. Their expertise in marketplace dynamics helped us attract more clients and agencies alike. A game-changer for PartnerMarket!'
 
 export const quotes = [
-  { name: 'Donald Trump', role: 'CEO, UBIX Labs', text: CLARITY },
+  { name: 'Client Name', role: 'CEO, UBIX Labs', text: CLARITY },
   { name: 'Grace Bell', role: 'CEO, UBIX Labs', text: CLARITY },
   {
     name: 'Noah Kim',
