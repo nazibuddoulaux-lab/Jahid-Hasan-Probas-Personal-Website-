@@ -1,4 +1,7 @@
 node_modules
 dist
 .DS_Store
-*.local
+
+# Tomatoes is licensed for personal use only, so the font file must not be shared publicly.
+# With a commercial licence (billyargel.com), delete the next line and commit the file.
+public/fonts/Tomatoes-Regular.ttf
