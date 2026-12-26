@@ -20,14 +20,15 @@ export const navLinks = [
 ]
 
 // Each project is a row of cards, 424 or 648 (wide) pixels across.
-// caseStudy: paste the page's address to make the "Click to see the full case study" card clickable.
+// Clicking any card opens the project's details page, which shows its intro and cover (see CaseStudy.jsx).
 const OPEN_CASE = 'Click to see the\nfull case study.'
 
 export const projects = [
   {
     id: 'ipdc',
     title: 'IPDC Finance',
-    caseStudy: null,
+    intro: 'IPDC is a biggest finance system in Bangladesh. We designed its web portal.',
+    cover: 'ipdc-4.jpg',
     cards: [
       { id: 'ipdc-1', image: 'ipdc-1.png', alt: '', text: 'IPDC is a biggest finance system in Bangladesh. We designed its web portal.' },
       { id: 'ipdc-2', image: 'ipdc-2.jpg', alt: 'Laptop resting on a grey armchair', wide: true },
@@ -39,7 +40,8 @@ export const projects = [
   {
     id: 'innercise',
     title: 'Innercise App',
-    caseStudy: null,
+    intro: 'Innercise is a brain training app. We designed its mobile experience.',
+    cover: 'innercise-2.jpg',
     cards: [
       { id: 'innercise-1', image: 'innercise-1.jpg', alt: '', text: 'Innercise is a brain training app. We designed its mobile experience.' },
       { id: 'innercise-2', image: 'innercise-2.jpg', alt: '', text: 'Train your mind in a few quiet minutes a day.', wide: true },
@@ -51,7 +53,8 @@ export const projects = [
   {
     id: 'healio',
     title: 'Healio Healthcare Platform',
-    caseStudy: null,
+    intro: 'Healio is a 24/7 healthcare platform. We designed its brand and UI.',
+    cover: 'healio-4.jpg',
     cards: [
       { id: 'healio-1', image: 'healio-1.jpg', alt: 'Healio logo over a doctor holding a stethoscope', logo: 'healio-wordmark.svg', wide: true },
       { id: 'healio-2', image: 'healio-2.jpg', alt: '', text: 'Healio is a 24/7 healthcare platform. We designed its brand and UI.' },
@@ -65,7 +68,8 @@ export const projects = [
 export const ubix = {
   id: 'ubix',
   title: 'UBIX Platform',
-  caseStudy: null,
+  intro: 'UBIX is a no code AI platform. We designed its product and website.',
+  cover: 'ubix-4.jpg',
   cards: [
     { id: 'ubix-1', image: 'ubix-1.jpg', alt: '', text: 'UBIX is a no code AI platform. We designed its product and website.' },
     { id: 'ubix-2', image: 'ubix-2.jpg', alt: '', text: 'Making data science easier to use.', wide: true },
@@ -78,19 +82,21 @@ export const ubix = {
 const CONCEPT =
   'From initial concept to final design, they were instrumental in shaping a cohesive, user-friendly platform. Their expertise in marketplace dynamics helped us attract more clients and agencies alike. A game-changer for PartnerMarket!'
 
-// first: the one shown when the page opens. Add image: '/assets/…' to give the others a photo.
+// first: the one shown when the page opens. image: their photo; without one, a default avatar shows.
 export const testimonials = [
   {
     name: 'Grace Bell',
     role: 'CEO, UBIX Labs',
     text: "They brought clarity and sophistication to our marketplace design. Now, clients can effortlessly connect with agencies, creating a smoother experience and driving better engagement. We couldn't be happier with the outcome.",
+    image: '/assets/clients/grace-bell.jpg',
   },
   {
     name: 'Noah Kim',
     role: 'CEO, UBIX Labs',
     text: 'Their design transformed our user journey. The platform is now clean, efficient, and visually appealing, making it easier for clients to find the right agencies. Their insights on scalability were a huge plus for our team.',
+    image: '/assets/clients/noah-kim.jpg',
   },
-  { name: 'Emily Nguyen', role: 'CEO, UBIX Labs', text: CONCEPT },
+  { name: 'Emily Nguyen', role: 'CEO, UBIX Labs', text: CONCEPT, image: '/assets/clients/emily-nguyen.jpg' },
   {
     name: 'Jack Borie',
     role: 'CMO, UBIX Labs',
@@ -98,7 +104,7 @@ export const testimonials = [
     image: '/assets/testimonial.png',
     first: true,
   },
-  { name: 'John Abraham', role: 'CEO, UBIX Labs', text: CONCEPT },
+  { name: 'John Abraham', role: 'CEO, UBIX Labs', text: CONCEPT, image: '/assets/clients/john-abraham.jpg' },
 ]
 
 const ANSWER = [

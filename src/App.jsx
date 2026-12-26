@@ -1,25 +1,19 @@
 import Nav from './components/Nav.jsx'
-import Hero from './components/Hero.jsx'
-import Work from './components/Work.jsx'
-import Teams from './components/Teams.jsx'
-import Testimonials from './components/Testimonials.jsx'
-import Faq from './components/Faq.jsx'
+import Home from './components/Home.jsx'
+import CaseStudy from './components/CaseStudy.jsx'
 import Footer from './components/Footer.jsx'
-import useReveal from './useReveal.js'
+import usePage from './usePage.js'
 import useScrollTheme from './useScrollTheme.js'
 
 export default function App() {
+  const project = usePage()
   useScrollTheme()
-  useReveal()
   return (
     <div id="top">
       <Nav />
       <main>
-        <Hero />
-        <Work />
-        <Teams />
-        <Testimonials />
-        <Faq />
+        <div hidden={Boolean(project)}><Home /></div>
+        {project && <CaseStudy key={project.id} project={project} />}
       </main>
       <Footer />
     </div>

@@ -118,7 +118,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   background: color-mix(in srgb, var(--bg) 86%, transparent);
   -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
 }
-.nav__logo { font-family: 'Gambarino', serif; font-size: 32px; line-height: 1.2; justify-self: start; white-space: nowrap; }
+.nav__logo { font-family: 'Gambarino', serif; font-size: 26px; line-height: 1.2; justify-self: start; white-space: nowrap; }
 .nav__links { display: flex; gap: 12px; margin-right: 4px; }
 .nav__links a { padding: 10px; font-size: 18px; font-weight: 500; line-height: 22px; white-space: nowrap; transition: opacity .2s; }
 .nav .btn { justify-self: end; }
@@ -140,7 +140,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* The first card lines up with the page; the row runs off the right edge of the screen.
    The vertical padding (cancelled by the margin) leaves room for the cards' hover shadow. */
-.strip { overflow-x: auto; margin-block: -24px; padding-block: 24px; scrollbar-width: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.strip { overflow-x: auto; overscroll-behavior-x: contain; margin-block: -24px; padding-block: 24px; scrollbar-width: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .strip::-webkit-scrollbar { display: none; }
 .strip[data-dragging] { cursor: grabbing; }
 .strip:focus-visible { outline-offset: -8px; }
@@ -194,21 +194,28 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- Testimonials ---------- */
 .testimonials { margin-top: var(--section); }
 .testimonials__heading { min-height: 108px; margin-bottom: 40px; }
-/* All testimonials share one grid cell, so the card keeps its size while they fade into each other */
-.feature { display: grid; min-height: 548px; background: var(--card); border: 1px solid var(--card-line); border-radius: 32px; overflow: clip; overflow-clip-margin: border-box; }
-.feature__slide { grid-area: 1 / 1; display: flex; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .5s ease, visibility .5s; }
-.feature__slide.is-active { opacity: 1; visibility: visible; }
-.feature__body { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 39px; padding-right: 0; font-feature-settings: 'calt' 0, 'liga' 0; }
+/* All testimonials share the same two places, text and picture, so the card keeps its size as they change (useSwap.js) */
+.feature { display: flex; min-height: 548px; background: var(--card); border: 1px solid var(--card-line); border-radius: 32px; overflow: clip; overflow-clip-margin: border-box; }
+.feature__quotes { flex: 1; min-width: 0; display: grid; }
+.feature__quote { grid-area: 1 / 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; padding: 39px; padding-right: 0; font-feature-settings: 'calt' 0, 'liga' 0; }
 .feature blockquote { max-width: 692px; font-size: 28px; line-height: 42px; letter-spacing: -0.01em; }
 .feature__name { font-family: 'Tomatoes', 'Sacramento', cursive; font-size: 30px; line-height: normal; color: var(--signature); }
 .feature__role { margin-top: 2px; font-size: 16px; line-height: 19px; letter-spacing: -0.01em; }
+.untyped { visibility: hidden; }
+.typed.is-typing::after { content: ''; position: absolute; width: 2px; height: 1em; margin: .12em 0 0 3px; background: var(--text); } /* absolute, so it never affects where lines break */
 .feature__media { position: relative; flex: 0 0 39.909%; margin: -1px -1px -1px 48px; overflow: hidden; }
-.feature__media img { position: absolute; left: -2.29%; top: -0.37%; width: 104.58%; height: 100.37%; object-fit: cover; }
+.feature__picture { position: absolute; inset: 0; overflow: hidden; }
+.feature__picture img { position: absolute; left: -2.29%; top: -0.37%; width: 104.58%; height: 100.37%; object-fit: cover; object-position: 50% 25%; } /* tall photos: keep the whole head in view */
+.feature__picture--avatar { background: color-mix(in srgb, var(--card), var(--text) 9%); }
+.feature__picture--avatar svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: color-mix(in srgb, var(--card), var(--text) 26%); }
+.feature__squares { position: absolute; inset: 0; display: grid; grid-template: repeat(var(--grid), 1fr) / repeat(var(--grid), 1fr); }
+.feature__square { margin: -0.5px; background: var(--card); opacity: 0; transition: opacity .32s ease; } /* overlaps its neighbours, so no hairlines show */
+.feature__square.is-blank { opacity: 1; }
 
 .dots { display: flex; justify-content: center; gap: 8px; margin-top: 40px; }
-.dots__dot { position: relative; width: 10px; height: 10px; border-radius: 999px; background: var(--text); transition: width .4s cubic-bezier(.22, 1, .36, 1); }
-.dots__dot::before { content: ''; position: absolute; inset: -14px -4px; } /* easier to tap */
+.dots__dot { position: relative; width: 10px; height: 10px; border-radius: 999px; background: var(--text); transition: width 1s cubic-bezier(.65, 0, .15, 1); }
 .dots__dot[aria-current='true'] { width: 56px; background: var(--dot-active); }
+.dots__dot::before { content: ''; position: absolute; inset: -14px -4px; } /* easier to tap */
 
 /* ---------- FAQ ---------- */
 .faq { display: grid; grid-template-columns: minmax(0, 586fr) minmax(0, 700fr); column-gap: 34px; align-items: start; margin-top: var(--section); }
@@ -257,6 +264,42 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .shot:hover .shot__art { scale: 1.1; }
 }
 
+/* ---------- "View" circle that follows the mouse over the cards (ViewCursor.jsx) ---------- */
+.view-cursor { position: fixed; left: 0; top: 0; z-index: 9; pointer-events: none; }
+.view-cursor span { /* frosted glass, tinted dark enough for the white text to read on white cards too */
+  position: absolute; left: -44px; top: -44px; display: grid; place-items: center; width: 88px; height: 88px;
+  border: 1px solid #ffffff59; border-radius: 50%; background: linear-gradient(145deg, #5a5a5a73, #1e1e1e73); color: #fff;
+  -webkit-backdrop-filter: blur(12px) saturate(1.5) brightness(.75); backdrop-filter: blur(12px) saturate(1.5) brightness(.75);
+  box-shadow: inset 0 1px 1px #ffffff40, 0 6px 20px #00000033;
+  font-size: 17px; font-weight: 500; line-height: 1; letter-spacing: -0.01em;
+  opacity: 0; scale: .2; transition: scale .5s cubic-bezier(.22, 1, .36, 1), opacity .25s ease;
+}
+.view-cursor.is-shown span { opacity: 1; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .shot { cursor: none; }
+}
+
+/* ---------- Details page (CaseStudy.jsx) ---------- */
+.case { padding-top: 96px; }
+.case__back { display: inline-flex; gap: 8px; font-size: 18px; font-weight: 500; line-height: 22px; transition: opacity .2s; }
+.case__title { margin-top: 48px; }
+.case__intro { max-width: 620px; margin-top: 16px; font-size: 22px; line-height: 32px; letter-spacing: -0.01em; color: var(--text-soft); }
+.case__cover { margin-top: 60px; aspect-ratio: 1320 / 680; border-radius: 32px; overflow: hidden; }
+.case__cover img { width: 100%; height: 100%; object-fit: cover; }
+.case__soon { margin-top: 48px; font-size: 22px; line-height: 32px; letter-spacing: -0.01em; }
+@media (hover: hover) {
+  .case__back:hover { opacity: .7; }
+}
+
+/* ---------- Case study rows in motion (useGlide.js): --m is direction and speed, --s is speed; both are 0 at rest ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .strip { --m: 0; --s: 0; }
+  /* Cards lean into the movement and draw back a little */
+  .shot { transform: perspective(1200px) rotateY(calc(var(--m) * -9deg)) scale(calc(1 - var(--s) * .07)); }
+  /* Pictures trail behind their card; the extra size always covers the shift */
+  .shot__art { transform: translateX(calc(var(--m) * 7%)) scale(calc(1 + var(--s) * .15)); }
+}
+
 /* ---------- Text and scroll animation (useReveal.js) ---------- */
 .reveal-text__word, .reveal-text__word > span { display: inline-block; }
 .reveal-text__word { clip-path: inset(-0.1em -0.1em -0.22em); } /* the edge the words rise from, with room for g, p, y */
@@ -289,10 +332,14 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 760px) {
   :root { --gutter: 20px; --section: 88px; --hero-gap: 116px; --work-gap: 88px; --nav-space: 130px; --u: .75px; }
   .display { font-size: 34px; }
+  .case { padding-top: 48px; }
+  .case__title { margin-top: 32px; }
+  .case__intro, .case__soon { font-size: 18px; line-height: 27px; }
+  .case__cover { margin-top: 40px; aspect-ratio: 1; border-radius: 24px; }
   .testimonials__heading br { display: none; } /* too narrow for the fixed break: wrap naturally */
   .heading { font-size: 26px; }
   .nav { grid-template-columns: 1fr auto; top: -8px; row-gap: 0; padding: 16px 20px 2px; margin-bottom: 10px; }
-  .nav__logo { font-size: 28px; }
+  .nav__logo { font-size: 24px; }
   .nav__links { order: 3; grid-column: 1 / -1; gap: 4px; margin-left: -10px; }
   .nav__links a, .btn, .hero__resume { font-size: 16px; }
   .nav .btn { padding: 11px 18px; }
@@ -301,13 +348,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .project + .project { margin-top: 56px; }
   .project__title { margin-bottom: 20px; font-size: 22px; }
   .ubix { margin-top: 72px; }
-  .feature { min-height: 0; border-radius: 24px; }
-  .feature__slide { flex-direction: column-reverse; justify-content: flex-start; }
-  .feature__slide:not(:has(.feature__media)) { justify-content: center; }
-  .feature__slide:not(:has(.feature__media)) .feature__body { flex: none; }
+  .feature { flex-direction: column-reverse; min-height: 0; border-radius: 24px; }
   .dots { margin-top: 28px; }
   .feature__media { flex: none; aspect-ratio: 1; margin: -1px -1px 0; }
-  .feature__body { padding: 24px 20px; }
+  .feature__quote { justify-content: flex-start; padding: 24px 20px; }
   .feature blockquote { font-size: 20px; line-height: 30px; }
   .footer__columns { gap: 64px; }
   .footer__line { margin-top: 96px; }
