@@ -101,7 +101,7 @@ export const testimonials = [
     name: 'Jack Borie',
     role: 'CMO, UBIX Labs',
     text: 'They brought incredible value to our agency marketplace. With a focus on usability and scalability, they crafted a design system that allows us to easily onboard new agencies',
-    image: '/assets/testimonial.png',
+    image: '/assets/clients/jack-borie.jpg',
     first: true,
   },
   { name: 'John Abraham', role: 'CEO, UBIX Labs', text: CONCEPT, image: '/assets/clients/john-abraham.jpg' },
