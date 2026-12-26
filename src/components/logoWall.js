@@ -1,22 +1,21 @@
-// The logo wall, copied from the 648 × 182 Figma frame (node 4:625).
-export const WALL = { w: 648, h: 182 }
+// The logo wall, copied from the 675 × 200 Figma frame (node 12:1516).
+export const WALL = { w: 675.095, h: 199.701 }
 
 // Outlined cells: [x, y, width] (every cell is 61.234 tall)
 export const CELL_HEIGHT = 61.234
 export const cells = [
-  [0, 0, 162.639], [161.79, 0, 163.49], [324.43, 0, 161.787], [485.36, 0, 162.639],
-  [145.61, 60.38, 212.878], [357.63, 60.38, 137.945], [494.73, 60.38, 153.272],
-  [25.54, 120.77, 206.917], [231.61, 120.77, 122.618], [353.38, 120.77, 235.869], [588.39, 120.77, 59.606],
+  [0, 0, 162.639], [170.639, 0, 163.49], [342.129, 0, 161.787], [511.916, 0, 162.639],
+  [155, 69.234, 212.878], [375.878, 69.234, 137.945], [521.823, 69.234, 153.272],
+  [26.085, 138.467, 206.917], [241.003, 138.467, 122.618], [371.62, 138.467, 235.869], [615.489, 138.467, 59.606],
 ]
-
 // A logo is one or more SVG pieces: [file, x, y, width, height], measured from the logo's own x/y.
 export const logos = [
   { name: 'reBaked', x: 20.9, y: 13.79, parts: [['rebaked-mark', 0, 0, 33.783, 33.79], ['rebaked-text', 41.3, 10.17, 80.003, 14.4]] },
-  { name: 'Polkadot', x: 193.19, y: 19.65, parts: [['polkadot', 0, 0, 99.731, 22.511]] },
-  { name: 'Innercise', x: 341.46, y: 15.31, parts: [['innercise', 0, 0, 127.832, 31.401]] },
-  { name: 'Guidally', x: 516.81, y: 18.81, parts: [['guidally', 0, 0, 103.09, 23.354]] },
+  { name: 'Polkadot', x: 202.04, y: 18.65, parts: [['polkadot', 0, 0, 99.731, 22.511]] },
+  { name: 'Innercise', x: 359.16, y: 15.31, parts: [['innercise', 0, 0, 127.832, 31.401]] },
+  { name: 'Guidally', x: 543.37, y: 18.81, parts: [['guidally', 0, 0, 103.09, 23.354]] },
   {
-    name: 'Macrocosm', x: 162.64, y: 73.14,
+    name: 'Macrocosm', x: 172.03, y: 81.99,
     parts: [
       ['macrocosm-01', 51.76, 13, 17.805, 12.111], ['macrocosm-02', 159.15, 13, 17.808, 12.11],
       ['macrocosm-03', 71.33, 13.02, 12.426, 12.557], ['macrocosm-04', 85.71, 12.99, 11.79, 12.556],
@@ -27,9 +26,9 @@ export const logos = [
       ['macrocosm-13', 30.25, 15.53, 6.761, 17.398, 'screen'],
     ],
   },
-  { name: 'Spores', x: 381.48, y: 76.54, parts: [['spores', 0, 0, 94.171, 28.218]] },
+  { name: 'Spores', x: 399.72, y: 85.39, parts: [['spores', 0, 0, 94.171, 28.218]] },
   {
-    name: 'Pacific Computer Group', x: 521.98, y: 74.14,
+    name: 'Pacific Computer Group', x: 549.07, y: 82.99,
     parts: [
       ['pacific-01', 10.5, 21.65, 18.493, 5.324], ['pacific-02', 27.83, 19.37, 5.592, 4.464],
       ['pacific-03', 10.93, 18.16, 13.677, 4.96], ['pacific-04', 23.85, 16.15, 4.589, 3.638],
@@ -43,13 +42,13 @@ export const logos = [
       ['pacific-19', 87.42, 10.08, 10.281, 10.954], ['pacific-20', 59.29, 22, 38.52, 4.382],
     ],
   },
-  { name: 'UBIX', x: 51.94, y: 138.63, parts: [['ubix', 0, 0, 154.124, 26.82]] },
-  { name: 'Prime Bank Limited', x: 378.07, y: 136.07, parts: [['prime-mark', 0, 0, 30.226, 29.403], ['prime-text', 36.414, 3.423, 146.661, 26.343]] },
+  { name: 'UBIX', x: 52.49, y: 156.33, parts: [['ubix', 0, 0, 154.124, 26.82]] },
+  { name: 'Prime Bank Limited', x: 396.31, y: 153.78, parts: [['prime-mark', 0, 0, 30.226, 29.403], ['prime-text', 36.414, 3.423, 146.661, 26.343]] },
 ]
 
 // IPDC's pieces are given as Figma insets: [file, top, right, bottom, left] in % of the logo box.
 export const ipdc = {
-  name: 'IPDC Finance', x: 259.71, y: 139.48, w: 71.527, h: 22.963,
+  name: 'IPDC Finance', x: 269.1, y: 157.18, w: 71.527, h: 22.963,
   parts: [
     ['ipdc-01', 80.47, 97.68, 5.22, 0], ['ipdc-02', 80.47, 90.84, 5.22, 8.32], ['ipdc-03', 80.47, 81.29, 5.22, 15.41],
     ['ipdc-04', 80.47, 71.55, 5.22, 24.5], ['ipdc-05', 80.47, 62.46, 5.22, 34.23], ['ipdc-06', 80.27, 53.3, 5.01, 43.59],

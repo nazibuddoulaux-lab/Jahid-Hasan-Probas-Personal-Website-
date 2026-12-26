@@ -1,64 +1,56 @@
+import { useRef, useState } from 'react'
 import RevealText from './RevealText.jsx'
-import { featuredQuote, quotes } from '../data.js'
+import { testimonials } from '../data.js'
 
-function Avatar() {
-  return (
-    <span className="avatar">
-      <img className="avatar__illustration" src="/assets/avatar-illustration.svg" alt="" />
-      <img className="avatar__base" src="/assets/avatar.svg" alt="" width="20" height="20" />
-    </span>
-  )
-}
-
-function Quote({ quote }) {
-  return (
-    <figure className="quote">
-      <blockquote>{quote.text}</blockquote>
-      <figcaption>
-        <Avatar />
-        <div>
-          <p className="quote__name">{quote.name}</p>
-          <p className="quote__role">{quote.role}</p>
-        </div>
-      </figcaption>
-    </figure>
-  )
-}
-
-// The row is wider than the screen in the design, so it drifts sideways and loops.
-// The copies after the first are only there to fill the loop.
-const COPIES = [0, 1, 2]
+const LAST = testimonials.length - 1
 
 export default function Testimonials() {
+  const [active, setActive] = useState(() => Math.max(0, testimonials.findIndex((t) => t.first)))
+  const touchX = useRef(null)
+
+  const swipe = (e) => {
+    const dx = e.changedTouches[0].clientX - touchX.current
+    if (Math.abs(dx) > 50) setActive((i) => Math.min(LAST, Math.max(0, i - Math.sign(dx))))
+  }
+
   return (
-    <section className="testimonials" id="testimonials">
-      <div className="container">
-        <RevealText className="display testimonials__heading">
-          {'Kind words from the people\nI’ve built products with.'}
-        </RevealText>
-        <figure className="feature reveal reveal--block">
-          <div className="feature__body">
-            <blockquote className="reveal">{featuredQuote.text}</blockquote>
-            <figcaption className="reveal">
-              <p className="feature__name">{featuredQuote.name}</p>
-              <p className="feature__role">{featuredQuote.role}</p>
-            </figcaption>
-          </div>
-          <div className="feature__media">
-            <img src={featuredQuote.image} alt={featuredQuote.name} loading="lazy" />
-          </div>
-        </figure>
-      </div>
-      <div className="quotes reveal reveal--block" tabIndex={0} role="group" aria-label="More testimonials">
-        <div className="quotes__track">
-          {COPIES.map((c) => (
-            <div className="quotes__set" key={c} aria-hidden={c > 0 || undefined}>
-              {quotes.map((q) => (
-                <Quote key={q.name} quote={q} />
-              ))}
+    <section className="testimonials container" id="testimonials">
+      <RevealText className="display testimonials__heading">
+        {'Kind words from the people\nI’ve built products with.'}
+      </RevealText>
+      <div
+        className="feature reveal reveal--block"
+        onTouchStart={(e) => { touchX.current = e.touches[0].clientX }}
+        onTouchEnd={swipe}
+      >
+        {testimonials.map((t, i) => (
+          <figure className={`feature__slide${i === active ? ' is-active' : ''}`} key={t.name} aria-hidden={i !== active}>
+            <div className="feature__body">
+              <blockquote>{t.text}</blockquote>
+              <figcaption>
+                <p className="feature__name">{t.name}</p>
+                <p className="feature__role">{t.role}</p>
+              </figcaption>
             </div>
-          ))}
-        </div>
+            {t.image && (
+              <div className="feature__media">
+                <img src={t.image} alt={t.name} loading="lazy" />
+              </div>
+            )}
+          </figure>
+        ))}
+      </div>
+      <div className="dots" role="group" aria-label="Choose a testimonial">
+        {testimonials.map((t, i) => (
+          <button
+            type="button"
+            className="dots__dot"
+            key={t.name}
+            aria-label={`Testimonial from ${t.name}`}
+            aria-current={i === active}
+            onClick={() => setActive(i)}
+          />
+        ))}
       </div>
     </section>
   )

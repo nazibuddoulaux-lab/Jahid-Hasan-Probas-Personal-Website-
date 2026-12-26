@@ -1,7 +1,6 @@
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Work from './components/Work.jsx'
-import Help from './components/Help.jsx'
 import Teams from './components/Teams.jsx'
 import Testimonials from './components/Testimonials.jsx'
 import Faq from './components/Faq.jsx'
@@ -17,10 +16,7 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <div className="container work-layout">
-          <Work />
-          <Help />
-        </div>
+        <Work />
         <Teams />
         <Testimonials />
         <Faq />

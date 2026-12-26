@@ -19,42 +19,85 @@ export const navLinks = [
   { label: 'Resume', href: links.resume },
 ]
 
-const CAPTION = "A few of the teams I've had the chance to work with."
+// Each project is a row of cards, 424 or 648 (wide) pixels across.
+// caseStudy: paste the page's address to make the "Click to see the full case study" card clickable.
+const OPEN_CASE = 'Click to see the\nfull case study.'
 
-export const work = {
-  innercise: { id: 'innercise', title: 'Innercise App', text: CAPTION, image: '/assets/work-innercise.png' },
-  ipdc: { id: 'ipdc', title: 'IPDC Finance', text: CAPTION, image: '/assets/work-ipdc.png' },
-  healio: { id: 'healio', title: 'Healio: Branding & Product Design', text: CAPTION, image: '/assets/work-healio.png' },
-  ubix: { id: 'ubix', title: 'UBIX Platform', text: CAPTION, image: '/assets/work-ubix.png' },
-}
-
-export const services = [
-  { id: 'product', title: 'Product Design', text: CAPTION, image: '/assets/help-product.png' },
-  { id: 'saas', title: 'SAAS & Design System', text: CAPTION, image: '/assets/help-saas.png' },
-  { id: 'brand', title: 'Graphics & Brand Identity', text: CAPTION, image: '/assets/help-brand.png' },
+export const projects = [
+  {
+    id: 'ipdc',
+    title: 'IPDC Finance',
+    caseStudy: null,
+    cards: [
+      { id: 'ipdc-1', image: 'ipdc-1.png', alt: '', text: 'IPDC is a biggest finance system in Bangladesh. We designed its web portal.' },
+      { id: 'ipdc-2', image: 'ipdc-2.jpg', alt: 'Laptop resting on a grey armchair', wide: true },
+      { id: 'ipdc-3', image: 'ipdc-3.jpg', alt: 'Hands holding a phone', text: 'Open a deposit account right from your phone.' },
+      { id: 'ipdc-4', image: 'ipdc-4.jpg', alt: 'IPDC Finance project image' },
+      { id: 'ipdc-5', image: 'ipdc-5.jpg', alt: '', text: OPEN_CASE, opensCase: true },
+    ],
+  },
+  {
+    id: 'innercise',
+    title: 'Innercise App',
+    caseStudy: null,
+    cards: [
+      { id: 'innercise-1', image: 'innercise-1.jpg', alt: '', text: 'Innercise is a brain training app. We designed its mobile experience.' },
+      { id: 'innercise-2', image: 'innercise-2.jpg', alt: '', text: 'Train your mind in a few quiet minutes a day.', wide: true },
+      { id: 'innercise-3', image: 'innercise-3.jpg', alt: 'App screen asking which areas of your health to improve' },
+      { id: 'innercise-4', image: 'innercise-4.jpg', alt: 'Innercise project image', wide: true },
+      { id: 'innercise-5', image: 'innercise-5.jpg', alt: '', text: OPEN_CASE, opensCase: true },
+    ],
+  },
+  {
+    id: 'healio',
+    title: 'Healio Healthcare Platform',
+    caseStudy: null,
+    cards: [
+      { id: 'healio-1', image: 'healio-1.jpg', alt: 'Healio logo over a doctor holding a stethoscope', logo: 'healio-wordmark.svg', wide: true },
+      { id: 'healio-2', image: 'healio-2.jpg', alt: '', text: 'Healio is a 24/7 healthcare platform. We designed its brand and UI.' },
+      { id: 'healio-3', image: 'healio-3.jpg', alt: 'Hand holding a phone with a dashboard on screen' },
+      { id: 'healio-4', image: 'healio-4.jpg', alt: 'Healio project image', wide: true },
+      { id: 'healio-5', image: 'healio-5.jpg', alt: '', text: OPEN_CASE, opensCase: true },
+    ],
+  },
 ]
 
-export const featuredQuote = {
-  text: 'They brought incredible value to our agency marketplace. With a focus on usability and scalability, they crafted a design system that allows us to easily onboard new agencies',
-  name: 'Jack Borie',
-  role: 'CMO, UBIX Labs',
-  image: '/assets/testimonial.png',
+export const ubix = {
+  id: 'ubix',
+  title: 'UBIX Platform',
+  caseStudy: null,
+  cards: [
+    { id: 'ubix-1', image: 'ubix-1.jpg', alt: '', text: 'UBIX is a no code AI platform. We designed its product and website.' },
+    { id: 'ubix-2', image: 'ubix-2.jpg', alt: '', text: 'Making data science easier to use.', wide: true },
+    { id: 'ubix-3', image: 'ubix-3.jpg', alt: 'Hand holding up an open laptop' },
+    { id: 'ubix-4', image: 'ubix-4.jpg', alt: 'UBIX project image', wide: true },
+    { id: 'ubix-5', image: 'ubix-5.jpg', alt: '', text: OPEN_CASE, opensCase: true },
+  ],
 }
 
-const CLARITY =
-  "They brought clarity and sophistication to our marketplace design. Now, clients can effortlessly connect with agencies, creating a smoother experience and driving better engagement. We couldn't be happier with the outcome."
 const CONCEPT =
   'From initial concept to final design, they were instrumental in shaping a cohesive, user-friendly platform. Their expertise in marketplace dynamics helped us attract more clients and agencies alike. A game-changer for PartnerMarket!'
 
-export const quotes = [
-  { name: 'Client Name', role: 'CEO, UBIX Labs', text: CLARITY },
-  { name: 'Grace Bell', role: 'CEO, UBIX Labs', text: CLARITY },
+// first: the one shown when the page opens. Add image: '/assets/…' to give the others a photo.
+export const testimonials = [
+  {
+    name: 'Grace Bell',
+    role: 'CEO, UBIX Labs',
+    text: "They brought clarity and sophistication to our marketplace design. Now, clients can effortlessly connect with agencies, creating a smoother experience and driving better engagement. We couldn't be happier with the outcome.",
+  },
   {
     name: 'Noah Kim',
     role: 'CEO, UBIX Labs',
     text: 'Their design transformed our user journey. The platform is now clean, efficient, and visually appealing, making it easier for clients to find the right agencies. Their insights on scalability were a huge plus for our team.',
   },
   { name: 'Emily Nguyen', role: 'CEO, UBIX Labs', text: CONCEPT },
+  {
+    name: 'Jack Borie',
+    role: 'CMO, UBIX Labs',
+    text: 'They brought incredible value to our agency marketplace. With a focus on usability and scalability, they crafted a design system that allows us to easily onboard new agencies',
+    image: '/assets/testimonial.png',
+    first: true,
+  },
   { name: 'John Abraham', role: 'CEO, UBIX Labs', text: CONCEPT },
 ]
 

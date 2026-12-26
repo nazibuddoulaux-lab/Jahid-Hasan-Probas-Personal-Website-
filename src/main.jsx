@@ -5,6 +5,7 @@ import '@fontsource/inter/300.css'
 import '@fontsource/inter/400.css'
 import '@fontsource/inter/500.css'
 import '@fontsource/inter/600.css'
+import '@fontsource/inter/700.css'
 import '@fontsource/sacramento/400.css' // stands in for Tomatoes where that file is missing (see .gitignore)
 import App from './App.jsx'
 import './styles.css'

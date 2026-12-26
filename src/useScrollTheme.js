@@ -12,7 +12,7 @@ export default function useScrollTheme() {
       const theme = window.scrollY > START ? 'dark' : 'light'
       if (root.dataset.theme === theme) return
       root.dataset.theme = theme
-      meta?.setAttribute('content', theme === 'dark' ? '#000000' : '#f5f5f2')
+      meta?.setAttribute('content', theme === 'dark' ? '#1b1b1b' : '#f5f5f2')
     }
     update()
     window.addEventListener('scroll', update, { passive: true })
