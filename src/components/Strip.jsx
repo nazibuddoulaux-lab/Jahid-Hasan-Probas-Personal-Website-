@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import Link from './Link.jsx'
 
 // One project card. The picture sits in its own layer, so it can zoom on hover without moving the text.
@@ -21,6 +21,18 @@ function Shot({ card, caseStudy }) {
 // A sideways-scrolling row: trackpad, touch, arrow keys (when focused), or drag with the mouse.
 export default function Strip({ project }) {
   const drag = useRef(null)
+  const row = useRef(null)
+
+  // Lazy images past the right edge would only start loading once swiped to, so load the whole row as it comes near.
+  useEffect(() => {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      row.current.querySelectorAll('img').forEach((img) => { img.loading = 'eager' })
+    }, { rootMargin: '800px 0px' })
+    observer.observe(row.current)
+    return () => observer.disconnect()
+  }, [])
 
   const start = (e) => {
     if (e.pointerType !== 'mouse' || e.button !== 0) return // touch and trackpad already scroll natively
@@ -47,6 +59,7 @@ export default function Strip({ project }) {
 
   return (
     <div
+      ref={row}
       className="strip reveal reveal--block"
       role="region"
       aria-label={`${project.title} images`}
