@@ -256,12 +256,12 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 
 /* ---------- Case study card hover: a shadow, and the image zooms inside the card ---------- */
 @media (hover: hover) {
-  .shot { transition: box-shadow .4s ease; }
-  .shot:hover { box-shadow: 4px 4px 10px #00000080; }
+  .shot, .more__card { transition: box-shadow .4s ease; }
+  .shot:hover, .more:hover .more__card { box-shadow: 4px 4px 10px #00000080; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .shot__art { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
-  .shot:hover .shot__art { scale: 1.1; }
+  .shot__art, .more__art { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+  .shot:hover .shot__art, .more:hover .more__art { scale: 1.1; }
 }
 
 /* ---------- "View" circle that follows the mouse over the cards (ViewCursor.jsx) ---------- */
@@ -276,20 +276,47 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .view-cursor.is-shown span { opacity: 1; scale: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .shot { cursor: none; }
+  .shot, .more__card { cursor: none; }
 }
 
 /* ---------- Details page (CaseStudy.jsx) ---------- */
-.case { padding-top: 96px; }
-.case__back { display: inline-flex; gap: 8px; font-size: 18px; font-weight: 500; line-height: 22px; transition: opacity .2s; }
-.case__title { margin-top: 48px; }
-.case__intro { max-width: 620px; margin-top: 16px; font-size: 22px; line-height: 32px; letter-spacing: -0.01em; color: var(--text-soft); }
-.case__cover { margin-top: 60px; aspect-ratio: 1320 / 680; border-radius: 32px; overflow: hidden; }
-.case__cover img { width: 100%; height: 100%; object-fit: cover; }
-.case__soon { margin-top: 48px; font-size: 22px; line-height: 32px; letter-spacing: -0.01em; }
-@media (hover: hover) {
-  .case__back:hover { opacity: .7; }
-}
+.case { --dim: color-mix(in srgb, var(--text) 60%, transparent); padding-top: 144px; }
+.case__title { max-width: 823px; }
+.case__intro { max-width: 640px; margin-top: 32px; font-size: 20px; line-height: 30px; color: var(--dim); }
+.case__cover { margin-block: 60px; }
+.case__picture { border-radius: 32px; overflow: hidden; }
+.case__picture img { width: 100%; height: 100%; object-fit: cover; }
+.case__picture--whole { background: #fff; }
+.case__picture--whole img { object-fit: contain; }
+.case__figure figcaption { margin-top: 20px; }
+.case__figure strong, .more strong { display: block; font-size: 20px; font-weight: 500; line-height: 24px; }
+.case__figure figcaption p, .more__text { display: block; margin-top: 6px; font-size: 18px; line-height: 27px; color: var(--dim); }
+
+.case__columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.case__columns dt { font-size: 20px; font-weight: 500; line-height: 24px; }
+.case__columns dd { max-width: 296px; margin-top: 12px; font-size: 18px; line-height: 27px; color: var(--dim); }
+.case__columns--stats dt { font-size: 72px; line-height: 86px; }
+.case__columns--stats dd { max-width: 288px; margin-top: 16px; }
+
+.case__section { display: grid; gap: 60px; margin-top: var(--section); }
+.case__big { max-width: 830px; font-size: 48px; font-weight: 500; line-height: 58px; }
+.case__heading { max-width: 447px; font-size: 32px; font-weight: 500; line-height: 42px; }
+.case__head { display: grid; grid-template-columns: minmax(0, 447fr) minmax(0, 675fr); column-gap: 15%; align-items: start; }
+.case__side { display: grid; gap: 40px; font-size: 20px; line-height: 30px; color: var(--dim); }
+.case__list { font-size: 18px; line-height: 27px; }
+.case__list > div { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 24px; padding-block: 20px; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+.case__list dt { font-weight: 500; line-height: 22px; color: var(--text); }
+.case__rows { display: grid; gap: 24px; }
+.case__row { display: grid; grid-template-columns: var(--cols); gap: 24px; } /* the pictures' widths in Figma, as proportions */
+.case__quote { display: grid; grid-template-columns: minmax(0, 740fr) minmax(0, 424fr); column-gap: 11.818%; align-items: center; }
+.case__quote blockquote { font-size: 40px; font-weight: 500; line-height: 52px; }
+.case__quote > figure:first-child figcaption { margin-top: 32px; font-size: 18px; line-height: 27px; color: var(--dim); }
+
+.more { display: block; min-width: 0; }
+.more__card { position: relative; display: block; aspect-ratio: 648 / 500; margin-bottom: 20px; border-radius: 32px; overflow: hidden; isolation: isolate; }
+.more__art { position: absolute; inset: 0; }
+.more__art img { width: 100%; height: 100%; object-fit: cover; }
+.more__art .more__logo { position: absolute; left: 26.457%; top: 42.142%; width: 47.155%; height: 15.829%; object-fit: fill; }
 
 /* ---------- Case study rows in motion (useGlide.js): --m is direction and speed, --s is speed; both are 0 at rest ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -323,6 +350,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .feature blockquote { font-size: 24px; line-height: 36px; }
 }
 @media (max-width: 960px) {
+  .case__head, .case__quote { grid-template-columns: minmax(0, 1fr); row-gap: 32px; }
+  .case__heading { max-width: 640px; }
+  .case__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .case__quote .case__figure { width: min(100%, 424px); }
   .faq { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .teams { flex-direction: column; gap: 32px; }
   .teams__heading { flex: none; max-width: 447px; }
@@ -333,9 +364,23 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   :root { --gutter: 20px; --section: 88px; --hero-gap: 116px; --work-gap: 88px; --nav-space: 130px; --u: .75px; }
   .display { font-size: 34px; }
   .case { padding-top: 48px; }
-  .case__title { margin-top: 32px; }
-  .case__intro, .case__soon { font-size: 18px; line-height: 27px; }
-  .case__cover { margin-top: 40px; aspect-ratio: 1; border-radius: 24px; }
+  .case__intro { margin-top: 20px; }
+  .case__intro, .case__side { font-size: 18px; line-height: 27px; }
+  .case__cover { margin-block: 40px; }
+  .case__section { gap: 36px; }
+  .case__side { gap: 28px; }
+  .case__big { font-size: 34px; line-height: 41px; }
+  .case__heading { font-size: 26px; line-height: 34px; }
+  .case__quote blockquote { font-size: 28px; line-height: 37px; }
+  .case__row { grid-template-columns: minmax(0, 1fr); }
+  .case__rows, .case__row { gap: 16px; }
+  .case__section > .case__row { gap: 40px; }
+  .case__picture, .more__card { border-radius: 20px; }
+  .case__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px; }
+  .case__columns { gap: 32px 20px; }
+  .case__columns dd { font-size: 16px; line-height: 24px; }
+  .case__columns--stats dt { font-size: 48px; line-height: 58px; }
+  .case__columns--stats dd { margin-top: 8px; }
   .testimonials__heading br { display: none; } /* too narrow for the fixed break: wrap naturally */
   .heading { font-size: 26px; }
   .nav { grid-template-columns: 1fr auto; top: -8px; row-gap: 0; padding: 16px 20px 2px; margin-bottom: 10px; }

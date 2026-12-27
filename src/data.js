@@ -20,17 +20,17 @@ export const navLinks = [
 ]
 
 // Each project is a row of cards, 424 or 648 (wide) pixels across.
-// Clicking any card opens the project's details page, which shows its intro and cover (see CaseStudy.jsx).
+// Clicking any card opens the project's details page, which is written in caseStudies.js.
 const OPEN_CASE = 'Click to see the\nfull case study.'
 
 export const projects = [
   {
     id: 'ipdc',
     title: 'IPDC Finance',
-    intro: 'IPDC is a biggest finance system in Bangladesh. We designed its web portal.',
+    intro: 'IPDC is a finance firm in Bangladesh. We designed its web portal.',
     cover: 'ipdc-4.jpg',
     cards: [
-      { id: 'ipdc-1', image: 'ipdc-1.png', alt: '', text: 'IPDC is a biggest finance system in Bangladesh. We designed its web portal.' },
+      { id: 'ipdc-1', image: 'ipdc-1.png', alt: '', text: 'IPDC is a finance firm in Bangladesh. We designed its web portal.' },
       { id: 'ipdc-2', image: 'ipdc-2.jpg', alt: 'Laptop resting on a grey armchair', wide: true },
       { id: 'ipdc-3', image: 'ipdc-3.jpg', alt: 'Hands holding a phone', text: 'Open a deposit account right from your phone.' },
       { id: 'ipdc-4', image: 'ipdc-4.jpg', alt: 'IPDC Finance project image' },
@@ -126,9 +126,9 @@ export const footerColumns = [
   {
     title: 'Case Studies',
     items: [
-      { label: 'Innercise App', href: '#innercise' },
-      { label: 'IPDC Finance', href: '#ipdc' },
-      { label: 'Healio', href: '#healio' },
+      { label: 'Innercise App', href: '#case/innercise' },
+      { label: 'IPDC Finance', href: '#case/ipdc' },
+      { label: 'Healio', href: '#case/healio' },
       { label: 'Zentra Medtech', href: links.zentra },
     ],
   },
