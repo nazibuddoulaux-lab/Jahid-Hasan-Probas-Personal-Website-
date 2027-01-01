@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useDrift } from '../useDrift.js'
 import { useGlide } from '../useGlide.js'
 
 // One project card, linking to the project's details page. The picture sits in its own layer, so it can zoom on hover
@@ -20,9 +21,10 @@ function Shot({ card, project }) {
 }
 
 // A sideways-scrolling row: trackpad, touch, arrow keys (when focused), or drag with the mouse (see useGlide.js).
+// It also moves slightly left as the page scrolls down (see useDrift.js).
 export default function Strip({ project }) {
   const row = useRef(null)
-  useGlide(row)
+  useGlide(row, useDrift(row))
 
   // Lazy images past the right edge would only start loading once swiped to, so load the whole row as it comes near.
   useEffect(() => {

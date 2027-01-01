@@ -9,7 +9,8 @@ const DAMPING = 13
 // Gives a sideways-scrolling row weight: it glides after the mouse, trackpad and arrow keys, and carries on when thrown.
 // The speed goes to CSS as --m (-1 to 1, direction) and --s (0 to 1, strength), which move the cards in styles.css.
 // Touch keeps the phone's own scrolling; only the card motion is added.
-export function useGlide(row) {
+// drift: from useDrift.js, told when the visitor takes over a row that was moving with the page.
+export function useGlide(row, drift) {
   useEffect(() => {
     const el = row.current
     const still = matchMedia('(prefers-reduced-motion: reduce)')
@@ -23,6 +24,12 @@ export function useGlide(row) {
     let drag = null
 
     const max = () => el.scrollWidth - el.clientWidth
+    const takeOver = () => {
+      if (!drift.current) return
+      const before = el.scrollLeft
+      drift.current()
+      if (el.scrollLeft !== before) pos = target = seen = el.scrollLeft
+    }
     const run = () => {
       if (frame) return
       last = performance.now()
@@ -71,11 +78,14 @@ export function useGlide(row) {
       const sideways = e.shiftKey && !e.deltaX ? e.deltaY : e.deltaX
       if (Math.abs(sideways) <= Math.abs(e.shiftKey ? 0 : e.deltaY)) return // the page keeps vertical scrolling
       e.preventDefault()
+      takeOver()
       glideTo(target + sideways * (e.deltaMode === 1 ? 40 : 1))
     }
 
     const keydown = (e) => {
       if (e.altKey || e.ctrlKey || e.metaKey) return
+      if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(e.key)) return
+      takeOver()
       const cards = [...el.querySelectorAll('.shot')]
       const stops = cards.map((card) => Math.min(card.offsetLeft - cards[0].offsetLeft, max()))
       const next = {
@@ -84,7 +94,6 @@ export function useGlide(row) {
         Home: 0,
         End: max(),
       }[e.key]
-      if (next === undefined) return
       e.preventDefault()
       glideTo(next)
     }
@@ -100,6 +109,8 @@ export function useGlide(row) {
       const dx = e.clientX - drag.x
       if (!drag.moved && Math.abs(dx) > 4) {
         drag.moved = true
+        takeOver()
+        drag.left = pos
         el.setPointerCapture(e.pointerId)
         el.dataset.dragging = ''
       }
@@ -140,5 +151,5 @@ export function useGlide(row) {
       el.removeEventListener('pointermove', move)
       on.forEach(([type, fn, options]) => el.removeEventListener(type, fn, options))
     }
-  }, [row])
+  }, [row, drift])
 }
