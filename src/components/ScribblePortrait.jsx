@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { LINE, photoToScribble } from '../scribble.js'
+import { photoToScribble } from '../scribble.js'
 
 const BREAK = 24 // px: a line stretched further than this between two points opens up, so the hole stays empty
 const GATHER = 1500 // ms one line takes to fly into place
@@ -11,7 +11,7 @@ const DAMPING = 0.86 // how long lines keep moving. Closer to 1 is longer
 const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2)
 const easeOut = (p) => 1 - (1 - p) ** 4
 
-// A portrait scribbled with loose lines. They start scattered around, gather when it scrolls into view, and make way for the mouse.
+// A portrait in loose pen strokes. They start scattered around, gather when it scrolls into view, and make way for the mouse.
 // Each line is a row of points; every point moves on its own and the line is drawn through them.
 // className places the portrait; .scribble-portrait in styles.css is the larger canvas the lines can move on.
 export default function ScribblePortrait({ src, alt, className }) {
@@ -26,7 +26,7 @@ export default function ScribblePortrait({ src, alt, className }) {
     const image = new Image()
     const mouse = { x: 0, y: 0, on: false }
     let dots = null // home, start and current position, speed, and a little randomness for each point of the lines
-    let lines = [] // first point, last point and strength of each line
+    let lines = [] // first point, last point, thickness and strength of each line, or part of one
     let count = 0
     let origin = { x: 0, y: 0, w: 0, h: 0 }
     let size = ''
@@ -47,7 +47,10 @@ export default function ScribblePortrait({ src, alt, className }) {
       size = key
       const mine = ++job // a newer size replaces this drawing
       const at = { x: Math.round(b.left - a.left), y: Math.round(b.top - a.top), w: b.width, h: b.height }
-      const drawing = await photoToScribble(image, b.width, b.height, Math.min(60, at.x, a.width - at.x - b.width) - 4, () => mine !== job)
+      // Loose lines may leave the photo, but stay on the canvas and off the links and the line below
+      const under = box.nextElementSibling?.nextElementSibling?.getBoundingClientRect().top ?? b.bottom
+      const room = { left: Math.min(170, at.x - 4), right: Math.min(170, a.width - at.x - b.width - 4), top: 46, bottom: Math.max(0, under - b.bottom - 7) }
+      const drawing = await photoToScribble(image, b.width, b.height, room, () => mine !== job)
       if (!drawing) return
       const ratio = Math.min(devicePixelRatio || 1, 2)
       canvas.width = Math.round(a.width * ratio)
@@ -57,7 +60,7 @@ export default function ScribblePortrait({ src, alt, className }) {
       count = drawing.reduce((sum, { points }) => sum + points.length / 2, 0)
       dots = { hx: new Float32Array(count), hy: new Float32Array(count), sx: new Float32Array(count), sy: new Float32Array(count), x: new Float32Array(count), y: new Float32Array(count), vx: new Float32Array(count), vy: new Float32Array(count), r: new Float32Array(count), late: new Float32Array(count) }
       let i = 0
-      lines = drawing.map(({ points: line, strength }) => {
+      lines = drawing.flatMap(({ points: line, parts }) => {
         const first = i
         // Most lines start near the portrait, some far across the footer
         const far = Math.random() ** 2
@@ -72,7 +75,7 @@ export default function ScribblePortrait({ src, alt, className }) {
           dots.r[i] = 0.5 + 0.5 * Math.sin(loose * 20 + p * 0.03) // changes slowly along a line, so it stays smooth
           dots.late[i] = late + (p / line.length) * 0.15
         }
-        return { first, last: i - 1, strength }
+        return parts.map(({ from, to, width, strength }) => ({ first: first + from, last: first + to, width, strength }))
       })
       wake()
     }
@@ -80,14 +83,14 @@ export default function ScribblePortrait({ src, alt, className }) {
     function paint(opacity) {
       ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight)
       ctx.strokeStyle = getComputedStyle(box).color
-      ctx.lineWidth = LINE
       ctx.lineCap = ctx.lineJoin = 'round'
       const { x, y } = dots
       const torn = (i) => Math.abs(x[i] - x[i - 1]) + Math.abs(y[i] - y[i - 1]) > BREAK
-      for (const { first, last, strength } of lines) {
+      for (const { first, last, width, strength } of lines) {
         const shown = opacity ? opacity(first) : 1
         if (shown <= 0) continue
         ctx.globalAlpha = strength * shown
+        ctx.lineWidth = width
         ctx.beginPath()
         ctx.moveTo(x[first], y[first])
         for (let i = first + 1; i <= last; i++) {

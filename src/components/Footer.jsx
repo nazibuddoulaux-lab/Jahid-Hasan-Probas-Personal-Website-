@@ -18,7 +18,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <ScribblePortrait className="footer__portrait" src="/assets/portrait.webp" alt="Portrait of Probas in a cap, looking up" />
+        <ScribblePortrait className="footer__portrait" src="/assets/portrait.webp" alt="Portrait of Probas in a cap and sunglasses, smiling" />
         <img className="footer__line" src="/assets/footer-line.svg" alt="" />
         <a className="footer__title" href={`mailto:${email}`}>{email}</a>
         <div className="footer__links">
