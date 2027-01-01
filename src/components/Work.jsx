@@ -5,7 +5,7 @@ import { projects, ubix } from '../data.js'
 export default function Work() {
   return (
     <>
-      <section className="work" id="work">
+      <section className="work" id="projects">
         <div className="container">
           <RevealText className="heading work__heading">A few of the teams I've had the chance to work with.</RevealText>
         </div>

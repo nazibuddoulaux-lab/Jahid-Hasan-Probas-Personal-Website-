@@ -322,8 +322,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .shot:hover, .more:hover .more__card { box-shadow: 4px 4px 10px #00000080; }
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .shot__art, .more__art { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
-  .shot:hover .shot__art, .more:hover .more__art { scale: 1.1; }
+  .shot__art, .more__art, .work-row__images img { transition: scale .8s cubic-bezier(.22, 1, .36, 1); }
+  .shot:hover .shot__art, .more:hover .more__art, a.work-row:hover img { scale: 1.1; }
 }
 
 /* ---------- "View" circle that follows the mouse over the cards (ViewCursor.jsx) ---------- */
@@ -338,8 +338,30 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 }
 .view-cursor.is-shown span { opacity: 1; scale: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .shot, .more__card { cursor: none; }
+  .shot, .more__card, a.work-row { cursor: none; }
 }
+
+/* ---------- Work page (WorkPage.jsx) ---------- */
+.work-page { padding-top: 224px; margin-bottom: calc(140px - var(--section)); }
+.work-page__head, .work-page__call { display: flex; justify-content: space-between; gap: 32px; }
+.work-page__head .display { font-size: 88px; line-height: 92px; letter-spacing: -0.03em; }
+.work-page__head p { width: 440px; }
+.work-page__soft { font-size: 18px; line-height: 28px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+.work-page__list { margin-block: 110px; }
+.work-row {
+  display: grid; grid-template-columns: 300fr 400fr 560fr; align-items: start; column-gap: 30px; padding: 32px 0 40px;
+  border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  font-size: 24px; line-height: 32px; letter-spacing: -0.03em;
+}
+.work-row h2 { font-size: inherit; font-weight: 500; line-height: 31px; }
+.work-row__text { color: color-mix(in srgb, var(--text) 85%, transparent); white-space: pre-line; }
+.work-row__services { padding-left: 32px; font-size: 18px; line-height: 28px; letter-spacing: 0; color: color-mix(in srgb, var(--text) 50%, transparent); }
+.work-row__images { display: flex; align-items: flex-start; gap: 8px; padding-left: 32px; }
+.work-row__images span { flex: 1; border-radius: 12px; overflow: clip; }
+.work-row__images img { width: 100%; height: 100%; object-fit: cover; }
+.work-page__call { align-items: center; }
+.work-page__call p { margin-top: 16px; }
+.work-page__call .display { line-height: 58px; }
 
 /* ---------- Details page (CaseStudy.jsx) ---------- */
 .case { --dim: color-mix(in srgb, var(--text) 60%, transparent); padding-top: 144px; }
@@ -537,6 +559,11 @@ html:has(.popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /* the pa
   .case__quote .case__figure { width: min(100%, 424px); }
   .faq { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
   .about__title { font-size: 48px; }
+  .work-page { padding-top: 160px; }
+  .work-row { column-gap: 20px; font-size: 20px; line-height: 27px; }
+  .work-row h2 { line-height: 27px; }
+  .work-row__images, .work-row__services { padding-left: 12px; }
+  .work-row__images { gap: 6px; }
   .about__intro { flex-direction: column; align-items: flex-start; gap: 48px; }
   .services { grid-template-columns: minmax(0, 1fr); }
   .service { height: 440px; }
@@ -555,6 +582,18 @@ html:has(.popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /* the pa
   .display { font-size: 34px; }
   .case { padding-top: 48px; }
   .case__intro { margin-top: 20px; }
+  .work-page { padding-top: 64px; margin-bottom: 0; }
+  .work-page__head, .work-page__call { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .work-page__head .display { font-size: 56px; line-height: 60px; }
+  .work-page__head p { width: auto; }
+  .work-page__soft { font-size: 16px; line-height: 25px; }
+  .work-page__list { margin-block: 56px; }
+  .work-row { grid-template-columns: 1fr; padding: 24px 0 28px; }
+  .work-row__text { margin-top: 4px; white-space: normal; }
+  .work-row__services, .work-row__images { padding-left: 0; margin-top: 16px; }
+  .work-row__services { margin-top: 8px; font-size: 16px; line-height: 24px; }
+  .work-page__call { gap: 28px; }
+  .work-page__call .display { line-height: 42px; }
   .case__intro, .case__side { font-size: 18px; line-height: 27px; }
   .case__cover { margin-block: 40px; }
   .case__section { gap: 36px; }

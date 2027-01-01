@@ -28,7 +28,7 @@ export default function ViewCursor() {
     }
     // Also runs on scroll, when cards move under a mouse that is standing still
     const check = () => {
-      const card = document.elementFromPoint(mouse.x, mouse.y)?.closest('.shot, .more__card')
+      const card = document.elementFromPoint(mouse.x, mouse.y)?.closest('.shot, .more__card, a.work-row')
       const over = Boolean(card) && !card.closest('.strip[data-dragging]')
       if (over !== shown) {
         shown = over
