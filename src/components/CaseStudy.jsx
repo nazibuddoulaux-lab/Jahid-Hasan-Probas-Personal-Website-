@@ -17,7 +17,7 @@ function Picture({ of: [file, alt, width, height, { caption, whole } = {}], eage
 // Up to four short texts side by side. stats: the first line is a large number.
 function Columns({ items, stats }) {
   return (
-    <dl className={`case__columns${stats ? ' case__columns--stats' : ''} reveal`}>
+    <dl className={`case__columns${stats ? ' case__columns--stats' : ''} reveal`} style={{ '--count': Math.max(3, items.length) }}>
       {items.map(([name, text]) => (
         <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
       ))}
@@ -67,11 +67,13 @@ function Section({ title, big, text, list, rows, columns, stats, quote }) {
 }
 
 function More({ project }) {
+  const own = caseStudies[project.id]?.more
+  const cards = moreCards.filter((card) => (own ? own.includes(card.id) : card.id !== project.id)).slice(0, 2)
   return (
     <section className="case__section">
       <RevealText className="case__big">More case studies.</RevealText>
       <div className="case__row" style={{ '--cols': '1fr 1fr' }}>
-        {moreCards.filter((card) => card.id !== project.id).slice(0, 2).map((card) => (
+        {cards.map((card) => (
           <a className="more reveal reveal--block" href={`#case/${card.id}`} key={card.id}>
             <span className="more__card">
               <span className="more__art">

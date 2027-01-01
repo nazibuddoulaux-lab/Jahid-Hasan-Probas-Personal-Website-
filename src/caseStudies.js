@@ -272,9 +272,83 @@ export const caseStudies = {
       },
     ],
   },
+  zentra: {
+    title: 'Zentra Medtech makes devices for heart care. We designed its website and brand.',
+    intro: 'Medical technology that feels human, from first research to final screens.',
+    cover: ['zentra-cover', 'Zentra Medtech home page over a modern building', 1320, 836],
+    more: ['innercise', 'healio'],
+    facts: [
+      ['Client', 'Zentra Medtech'],
+      ['Role', 'Product Designer'],
+      ['Platform', 'Responsive website'],
+      ['Scope', 'Website, logo and brand identity'],
+    ],
+    sections: [
+      {
+        title: 'Medtech websites often fall short.',
+        text: 'Healthcare buyers look for clarity and trust before they pick a vendor. The websites we studied fell short on both.',
+        list: [
+          ['Clarity', 'Technical products need a structure buyers can follow.'],
+          ['Trust', 'It has to build along the whole journey, not on one page.'],
+          ['Two audiences', 'Decision makers and technical people need answers from the same site.'],
+        ],
+      },
+      {
+        title: 'A technical catalogue, made easy to read.',
+        big: true,
+        stats: [
+          ['3', 'Product lines, from coronary stents to balloons'],
+          ['4', 'Stent systems, each with its own story'],
+          ['13', 'Pages, designed for web and mobile'],
+        ],
+      },
+      {
+        title: 'Structure first, styling last.',
+        list: [
+          ['Research', 'How healthcare buyers choose a medtech vendor.'],
+          ['Personas', 'Decision makers and technical people.'],
+          ['Journeys', 'Where the site needed to earn more trust.'],
+          ['Wireframes', 'Structure and flow for the main pages.'],
+        ],
+      },
+      {
+        title: 'A logo with a friendly face.',
+        text: 'Two circles make the eyes and a curved line makes the smile. It feels human, not cold and clinical.',
+        rows: [
+          [['zentra-symbol', 'Zentra symbol: two eyes and a smile in a white square', 648, 875.064], ['zentra-device', 'Zentra Medtech logo on a medical device', 648, 875.064]],
+          [['zentra-wordmark', 'Zentra Medtech logo in white', 648, 365.98], ['zentra-app-icon', 'Zentra app icon on a phone', 648, 365.98]],
+        ],
+      },
+      {
+        title: 'From the bedside to the building.',
+        text: 'One simple mark works on devices, signs and buildings, and stays easy to spot.',
+        rows: [
+          [['zentra-headquarters', 'Zentra Medtech sign on a concrete building', 1320, 835.596]],
+          [['zentra-monitor', 'Zentra Medtech logo on the side of a patient monitor', 648, 457.178], ['zentra-tower', 'Large Zentra symbol across a glass tower', 648, 457.178]],
+        ],
+      },
+      {
+        title: 'Clear pages for complex products.',
+        text: 'Each product opens with a short promise, then numbered points and product images. Easy to read on any screen.',
+        rows: [
+          [['zentra-novus', 'NOVUS product page on a laptop', 1320, 1000]],
+          [['zentra-cardiology-phone', 'NOVUS product page on a phone', 424, 572.252], ['zentra-siromount-phone', 'SIROMOUNT product page on a phone', 424, 572.252], ['zentra-stents-phone', 'Coronary Stents page on a phone', 424, 572.252]],
+          [['zentra-product', 'Product details on a laptop', 1320, 980.571]],
+          [['zentra-encruso', 'Product page shown over a glass building', 1320, 836]],
+          [['zentra-clinicians', 'Section for clinicians', 648, 424.38], ['zentra-evermax', 'Section about the Evermax product', 648, 424.38]],
+        ],
+      },
+      {
+        title: 'One look across every page.',
+        text: 'The home and inner pages share the same type, spacing and tone, so the site feels like one brand.',
+        rows: [[['zentra-pages', 'Home and Cardiology pages side by side', 1320, 836]]],
+      },
+    ],
+  },
 }
 
-// "More case studies" at the end of each page: the first two that aren't the one being read
+// "More case studies" at the end of each page: the first two that aren't the one being read.
+// A case study can name its own two with "more".
 export const moreCards = [
   { id: 'innercise', title: 'Innercise App', text: 'Mobile experience for a brain training app.', image: '/assets/cases/innercise-cover.webp' },
   { id: 'ipdc', title: 'IPDC Finance', text: 'Savings and loans in one web portal.', image: '/assets/cases/ipdc-cover.webp' },

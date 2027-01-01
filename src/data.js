@@ -8,7 +8,6 @@ export const links = {
   linkedin: 'https://www.linkedin.com/in/jh-probas',
   instagram: null,
   behance: null,
-  zentra: null,
 }
 
 export const email = 'jhprobas@gmail.com'
@@ -92,6 +91,12 @@ export const ubix = {
   ],
 }
 
+// Not on the home page; opens from the Work page and the footer
+export const zentra = {
+  id: 'zentra',
+  title: 'Zentra Medtech',
+}
+
 export const processSteps = [
   { name: 'Understand', text: 'Learn the users, the goal and the limits.' },
   { name: 'Define', text: 'Agree on the main problem to solve.' },
@@ -152,7 +157,7 @@ export const footerColumns = [
       { label: 'Innercise App', href: '#case/innercise' },
       { label: 'IPDC Finance', href: '#case/ipdc' },
       { label: 'Healio', href: '#case/healio' },
-      { label: 'Zentra Medtech', href: links.zentra },
+      { label: 'Zentra Medtech', href: '#case/zentra' },
     ],
   },
   {

@@ -376,11 +376,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case__figure strong, .more strong { display: block; font-size: 20px; font-weight: 500; line-height: 24px; }
 .case__figure figcaption p, .more__text { display: block; margin-top: 6px; font-size: 18px; line-height: 27px; color: var(--dim); }
 
-.case__columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px 24px; }
+.case__columns { display: grid; grid-template-columns: repeat(var(--count, 4), minmax(0, 1fr)); gap: 40px 24px; }
 .case__columns dt { font-size: 20px; font-weight: 500; line-height: 24px; }
 .case__columns dd { max-width: 296px; margin-top: 12px; font-size: 18px; line-height: 27px; color: var(--dim); }
 .case__columns--stats dt { font-size: 72px; line-height: 86px; }
-.case__columns--stats dd { max-width: 288px; margin-top: 16px; }
+.case__columns--stats dd { max-width: calc(1320px / var(--count, 4) - 42px); margin-top: 16px; }
 
 .case__section { display: grid; gap: 60px; margin-top: var(--section); }
 .case__big { max-width: 830px; font-size: 48px; font-weight: 500; line-height: 58px; }

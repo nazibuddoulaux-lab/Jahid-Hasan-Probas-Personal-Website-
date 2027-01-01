@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { projects, ubix } from './data.js'
+import { projects, ubix, zentra } from './data.js'
 
 const TITLE = document.title
-const all = [...projects, ubix]
+const all = [...projects, ubix, zentra]
 export const WORK = { title: 'Work', hash: '#work' }
 export const ABOUT = { title: 'About Me', hash: '#about' }
 export const RESUME = { title: 'Resume', hash: '#resume' }
