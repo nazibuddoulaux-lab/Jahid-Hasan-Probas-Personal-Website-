@@ -1,19 +1,20 @@
 import { useEffect, useRef } from 'react'
-import { photoToDots } from '../dots.js'
+import { LINE, photoToScribble } from '../scribble.js'
 
-const CELL = 2 // px: size of one dot. Smaller shows more detail
-const GATHER = 1500 // ms one dot takes to fly into place
-const SPREAD = 1100 // ms between the first dot leaving and the last
+const BREAK = 24 // px: a line stretched further than this between two points opens up, so the hole stays empty
+const GATHER = 1500 // ms one line takes to fly into place
+const SPREAD = 1100 // ms between the first line leaving and the last
 const REACH = 0.15 // size of the hole the mouse makes, as a share of the portrait's width
-const STIFFNESS = 0.028 // how hard dots are pulled back. Lower feels heavier
-const DAMPING = 0.86 // how long dots keep moving. Closer to 1 is longer
+const STIFFNESS = 0.028 // how hard lines are pulled back. Lower feels heavier
+const DAMPING = 0.86 // how long lines keep moving. Closer to 1 is longer
 
 const easeInOut = (p) => (p < 0.5 ? 4 * p ** 3 : 1 - (2 - 2 * p) ** 3 / 2)
 const easeOut = (p) => 1 - (1 - p) ** 4
 
-// A portrait made of dots. They start scattered around, gather when it scrolls into view, and make way for the mouse.
-// className places the portrait; .dot-portrait in styles.css is the larger canvas the dots can move on.
-export default function DotPortrait({ src, alt, className }) {
+// A portrait scribbled with loose lines. They start scattered around, gather when it scrolls into view, and make way for the mouse.
+// Each line is a row of points; every point moves on its own and the line is drawn through them.
+// className places the portrait; .scribble-portrait in styles.css is the larger canvas the lines can move on.
+export default function ScribblePortrait({ src, alt, className }) {
   const canvasRef = useRef(null)
   const boxRef = useRef(null)
 
@@ -24,10 +25,12 @@ export default function DotPortrait({ src, alt, className }) {
     const still = matchMedia('(prefers-reduced-motion: reduce)')
     const image = new Image()
     const mouse = { x: 0, y: 0, on: false }
-    let dots = null // home, start and current position, speed, and a little randomness for each dot
+    let dots = null // home, start and current position, speed, and a little randomness for each point of the lines
+    let lines = [] // first point, last point and strength of each line
     let count = 0
     let origin = { x: 0, y: 0, w: 0, h: 0 }
     let size = ''
+    let job = 0
     let phase = 'waiting' // waiting → gathering → ready
     let visible = false
     let started = 0
@@ -35,44 +38,64 @@ export default function DotPortrait({ src, alt, className }) {
     let frame = 0
     let repaintUntil = 0
 
-    function build() {
+    async function build() {
       if (!image.naturalWidth || !canvas.clientWidth) return
       const a = canvas.getBoundingClientRect()
       const b = box.getBoundingClientRect()
       const key = [a.width, a.height, b.left - a.left, b.top - a.top, b.width, b.height].map(Math.round).join()
       if (key === size) return
       size = key
+      const mine = ++job // a newer size replaces this drawing
+      const at = { x: Math.round(b.left - a.left), y: Math.round(b.top - a.top), w: b.width, h: b.height }
+      const drawing = await photoToScribble(image, b.width, b.height, Math.min(60, at.x, a.width - at.x - b.width) - 4, () => mine !== job)
+      if (!drawing) return
       const ratio = Math.min(devicePixelRatio || 1, 2)
       canvas.width = Math.round(a.width * ratio)
       canvas.height = Math.round(a.height * ratio)
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0)
-      origin = { x: Math.round(b.left - a.left), y: Math.round(b.bottom - a.top) - Math.floor(b.height / CELL) * CELL, w: b.width, h: b.height }
-      const cells = photoToDots(image, Math.floor(b.width / CELL), Math.floor(b.height / CELL))
-      count = cells.length / 2
-      dots = { hx: new Float32Array(count), hy: new Float32Array(count), sx: new Float32Array(count), sy: new Float32Array(count), x: new Float32Array(count), y: new Float32Array(count), vx: new Float32Array(count), vy: new Float32Array(count), r: new Float32Array(count) }
-      for (let i = 0; i < count; i++) {
-        dots.hx[i] = dots.x[i] = origin.x + cells[i * 2] * CELL
-        dots.hy[i] = dots.y[i] = origin.y + cells[i * 2 + 1] * CELL
-        // Most dots start near the portrait, some far across the footer
+      origin = at
+      count = drawing.reduce((sum, { points }) => sum + points.length / 2, 0)
+      dots = { hx: new Float32Array(count), hy: new Float32Array(count), sx: new Float32Array(count), sy: new Float32Array(count), x: new Float32Array(count), y: new Float32Array(count), vx: new Float32Array(count), vy: new Float32Array(count), r: new Float32Array(count), late: new Float32Array(count) }
+      let i = 0
+      lines = drawing.map(({ points: line, strength }) => {
+        const first = i
+        // Most lines start near the portrait, some far across the footer
         const far = Math.random() ** 2
         const angle = Math.random() * Math.PI * 2
-        dots.sx[i] = dots.hx[i] + Math.cos(angle) * (60 + far * a.width * 0.7)
-        dots.sy[i] = dots.hy[i] + Math.sin(angle) * (60 + far * a.height * 0.7)
-        dots.r[i] = Math.random()
-      }
+        const late = Math.random() * 0.85
+        const loose = Math.random()
+        for (let p = 0; p < line.length; p += 2, i++) {
+          dots.hx[i] = dots.x[i] = origin.x + line[p]
+          dots.hy[i] = dots.y[i] = origin.y + line[p + 1]
+          dots.sx[i] = dots.hx[i] + Math.cos(angle) * (60 + far * a.width * 0.7)
+          dots.sy[i] = dots.hy[i] + Math.sin(angle) * (60 + far * a.height * 0.7)
+          dots.r[i] = 0.5 + 0.5 * Math.sin(loose * 20 + p * 0.03) // changes slowly along a line, so it stays smooth
+          dots.late[i] = late + (p / line.length) * 0.15
+        }
+        return { first, last: i - 1, strength }
+      })
       wake()
     }
 
     function paint(opacity) {
       ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight)
-      ctx.fillStyle = getComputedStyle(box).color
-      for (let i = 0; i < count; i++) {
-        if (opacity) {
-          const alpha = opacity(i)
-          if (alpha <= 0) continue
-          ctx.globalAlpha = alpha
+      ctx.strokeStyle = getComputedStyle(box).color
+      ctx.lineWidth = LINE
+      ctx.lineCap = ctx.lineJoin = 'round'
+      const { x, y } = dots
+      const torn = (i) => Math.abs(x[i] - x[i - 1]) + Math.abs(y[i] - y[i - 1]) > BREAK
+      for (const { first, last, strength } of lines) {
+        const shown = opacity ? opacity(first) : 1
+        if (shown <= 0) continue
+        ctx.globalAlpha = strength * shown
+        ctx.beginPath()
+        ctx.moveTo(x[first], y[first])
+        for (let i = first + 1; i <= last; i++) {
+          if (torn(i)) ctx.moveTo(x[i], y[i])
+          else if (i === last || torn(i + 1)) ctx.lineTo(x[i], y[i])
+          else ctx.quadraticCurveTo(x[i], y[i], (x[i] + x[i + 1]) / 2, (y[i] + y[i + 1]) / 2)
         }
-        ctx.fillRect(dots.x[i], dots.y[i], CELL, CELL)
+        ctx.stroke()
       }
       ctx.globalAlpha = 1
     }
@@ -80,7 +103,7 @@ export default function DotPortrait({ src, alt, className }) {
     function gather(now) {
       started ||= now
       const time = now - started
-      const progress = (i) => Math.min(1, Math.max(0, (time - dots.r[i] * SPREAD) / GATHER))
+      const progress = (i) => Math.min(1, Math.max(0, (time - dots.late[i] * SPREAD) / GATHER))
       for (let i = 0; i < count; i++) {
         const p = progress(i)
         // Different easing for x and y bends the path
@@ -189,6 +212,7 @@ export default function DotPortrait({ src, alt, className }) {
     document.documentElement.addEventListener('pointerleave', leave)
     return () => {
       cancelAnimationFrame(frame)
+      job = -1
       image.onload = null
       near.disconnect()
       seen.disconnect()
@@ -205,7 +229,7 @@ export default function DotPortrait({ src, alt, className }) {
   return (
     <>
       <div ref={boxRef} className={className} role="img" aria-label={alt} />
-      <canvas ref={canvasRef} className="dot-portrait" aria-hidden="true" />
+      <canvas ref={canvasRef} className="scribble-portrait" aria-hidden="true" />
     </>
   )
 }

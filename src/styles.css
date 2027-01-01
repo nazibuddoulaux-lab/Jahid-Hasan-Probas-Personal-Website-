@@ -296,8 +296,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer { position: relative; }
 /* Stands on the line. Figma stretches the photo to this box, so this does too. */
 .footer__portrait { position: absolute; right: max(var(--gutter), (100% - 1320px) / 2); bottom: 121px; width: 473px; height: 428px; color: var(--cream); }
-/* The canvas the dots move on (DotPortrait.jsx): the whole footer and a bit above it, so dots pushed aside by the mouse aren't cut off */
-.dot-portrait { position: absolute; top: -120px; left: 0; width: 100%; height: calc(100% + 120px); pointer-events: none; }
+/* The canvas the lines move on (ScribblePortrait.jsx): the whole footer and a bit above it, so lines pushed aside by the mouse aren't cut off */
+.scribble-portrait { position: absolute; top: -120px; left: 0; width: 100%; height: calc(100% + 120px); pointer-events: none; }
 .footer { margin-top: var(--section); padding: 60px 0 28px; background: var(--footer); }
 .footer__columns { display: flex; gap: 183px; min-height: 167px; }
 .footer__title { display: block; width: fit-content; font-size: 22px; font-weight: 600; line-height: 24px; letter-spacing: -0.4px; color: var(--cream); }
