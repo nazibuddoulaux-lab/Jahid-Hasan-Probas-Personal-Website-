@@ -3,22 +3,24 @@ import { projects, ubix } from './data.js'
 
 const TITLE = document.title
 const all = [...projects, ubix]
-const read = () => all.find((p) => location.hash === `#case/${p.id}`) ?? null
+export const ABOUT = { title: 'About Me' }
+const read = () => (location.hash === '#about' ? ABOUT : all.find((p) => location.hash === `#case/${p.id}`) ?? null)
 
-// Which page is showing: a project (address ends in "#case/ipdc") or null for the home page.
+// Which page is showing: a project (address ends in "#case/ipdc"), ABOUT ("#about") or null for the home page.
 // The home page stays in place, hidden, so Back returns to the same spot with the rows as they were.
 export default function usePage() {
-  const [project, setProject] = useState(read)
-  const shown = useRef(project)
+  const [page, setPage] = useState(read)
+  const shown = useRef(page)
   const homeScroll = useRef(0)
   const byLink = useRef(false) // a link was clicked, as opposed to the browser's Back and Forward
 
   useEffect(() => {
     const click = (e) => {
-      byLink.current = Boolean(e.target.closest?.('a[href^="#"]'))
+      const link = e.target.closest?.('a[href^="#"]')
+      byLink.current = Boolean(link) && link.hash !== location.hash
       if (byLink.current && !shown.current) homeScroll.current = window.scrollY
     }
-    const change = () => setProject(read())
+    const change = () => setPage(read())
     document.addEventListener('click', click, true)
     window.addEventListener('hashchange', change)
     return () => {
@@ -28,10 +30,10 @@ export default function usePage() {
   }, [])
 
   useLayoutEffect(() => {
-    document.title = project ? `${project.title} | JH Probas` : TITLE
-    if (shown.current === project) return
-    shown.current = project
-    if (project) {
+    document.title = page ? `${page.title} | JH Probas` : TITLE
+    if (shown.current === page) return
+    shown.current = page
+    if (page) {
       window.scrollTo({ top: 0, behavior: 'instant' })
     } else if (byLink.current) {
       const target = document.getElementById(location.hash.slice(1))
@@ -41,7 +43,7 @@ export default function usePage() {
       window.scrollTo({ top: homeScroll.current, behavior: 'instant' })
     }
     byLink.current = false
-  }, [project])
+  }, [page])
 
-  return project
+  return page
 }

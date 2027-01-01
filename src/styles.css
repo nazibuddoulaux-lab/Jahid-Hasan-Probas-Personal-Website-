@@ -131,7 +131,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .nav .btn { justify-self: end; }
 
 /* ---------- Hero ---------- */
-.hero { padding-top: var(--hero-gap); scroll-margin-top: calc(-1 * var(--hero-gap)); }
+.hero { padding-top: var(--hero-gap); }
 .hero h1 { max-width: 823px; }
 .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 32px; }
 .hero__resume { display: inline-flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 1.2; transition: opacity .2s; }
@@ -307,7 +307,10 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .footer__line { width: 100%; height: 2px; margin: 261px 0 27px; }
 .footer__links { display: flex; gap: 42px; margin-top: 16px; }
 
+.nav__links:has([aria-current]) a:not([aria-current]) { opacity: .6; } /* on a page that is in the menu, the others step back */
+
 @media (hover: hover) {
+  .nav__links:has([aria-current]) a[href]:not([aria-current]):hover { opacity: 1; }
   .btn[href]:hover { --hover: 100%; }
   .nav__links a[href]:hover, .hero__resume[href]:hover { opacity: .7; }
   .footer a[href]:not(.footer__title):hover { --hover: 100%; }
@@ -377,6 +380,52 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .more__art img { width: 100%; height: 100%; object-fit: cover; }
 .more__art .more__logo { position: absolute; left: 26.457%; top: 42.142%; width: 47.155%; height: 15.829%; object-fit: fill; }
 
+/* ---------- About Me page (About.jsx) ---------- */
+#about { --dim: color-mix(in srgb, var(--text) 60%, transparent); }
+.services, .timeline { margin-top: 40px; }
+.about__intro { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding-top: 114px; }
+.about__bio { max-width: 640px; margin-top: 32px; font-size: 22px; line-height: 33px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+.reveal-text__word--muted { color: color-mix(in srgb, var(--text) 40%, transparent); }
+/* Three photos in a loose pile. --p is one Figma pixel, so the pile scales as a whole */
+.about__photos { --p: 1px; position: relative; flex: none; width: calc(440 * var(--p)); height: calc(540 * var(--p)); margin-right: calc(40 * var(--p)); }
+.about__photo { position: absolute; left: calc(var(--x) * var(--p)); top: calc(var(--y) * var(--p)); width: calc(340 * var(--p)); height: calc(430 * var(--p)); object-fit: cover; border-radius: calc(32 * var(--p)); rotate: var(--turn); }
+.about__photo--3 { --x: 30; --y: 55; --turn: -9deg; }
+.about__photo--2 { --x: 92; --y: 53; --turn: 8deg; }
+.about__photo--1 { --x: 53; --y: 60; --turn: -2deg; width: calc(350 * var(--p)); height: calc(440 * var(--p)); }
+
+.about__help { margin-top: 85px; }
+.about__section { margin-top: var(--section); }
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.service { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 8px; height: 500px; padding: 33px; border-radius: 32px; overflow: hidden; isolation: isolate; color: #fff; }
+.service img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--crop, 50%); }
+.service::after { content: ''; position: absolute; inset: 0; z-index: -1; border: 1px solid #ffffff1c; border-radius: inherit; background: linear-gradient(#0a0a0a00, #0a0a0a1a 45%, #0a0a0ad9 75%, #0a0a0af5) border-box; }
+.service img + h3 { font-size: 24px; font-weight: 500; line-height: 31px; letter-spacing: -0.03em; }
+.service p { font-size: 18px; line-height: 28px; color: #ffffffbf; }
+
+.timeline { list-style: none; }
+.timeline__row { position: relative; display: grid; grid-template-columns: minmax(0, 560fr) minmax(0, 700fr); gap: 24px; padding: 32px 0 32px 36px; border-top: 1px solid color-mix(in srgb, var(--text) 16%, transparent); }
+.timeline__row:last-child { padding-bottom: 0; }
+.timeline__row::before { content: ''; position: absolute; left: 0; top: 42px; width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, var(--text) 37%, var(--bg)); }
+.timeline__row--now::before { background: var(--text); }
+.timeline h3, .timeline h4 { max-width: 420px; font-size: 24px; font-weight: 500; line-height: 31px; letter-spacing: -0.03em; }
+.timeline p, .timeline ul { font-size: 18px; line-height: 27px; color: var(--dim); }
+.timeline p { margin-top: 6px; }
+.timeline ul { display: grid; gap: 8px; margin-top: 14px; padding-left: 27px; list-style: disc; }
+
+#about .faq__answer { opacity: .7; }
+
+.about__call { display: flex; align-items: center; justify-content: space-between; gap: 32px; }
+.about__call p { margin-top: 16px; font-size: 18px; line-height: 28px; color: color-mix(in srgb, var(--text) 70%, transparent); }
+
+/* The pile starts straight and together, then fans out */
+@media (prefers-reduced-motion: no-preference) {
+  .about__photos { --after: 250ms; }
+  .about__photo { rotate: 0deg; translate: calc((45 - var(--x)) * var(--p)) calc((55 - var(--y)) * var(--p)); }
+  .about__photos.is-in .about__photo { rotate: var(--turn); translate: none; transition: rotate 1.4s cubic-bezier(.22, 1, .36, 1) .55s, translate 1.4s cubic-bezier(.22, 1, .36, 1) .55s; }
+  .service:nth-child(2) { --after: 180ms; }
+  .service:nth-child(3) { --after: 280ms; }
+}
+
 /* ---------- Case study rows in motion (useGlide.js): --m is direction and speed, --s is speed; both are 0 at rest ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .strip { --m: 0; --s: 0; }
@@ -406,9 +455,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .nav { padding-inline: 40px; }
   .teams__heading { width: auto; flex: 1; }
   .teams__wall { width: 54%; }
+  .about__photos { --p: .85px; margin-right: 0; }
   .feature blockquote { font-size: 24px; line-height: 36px; }
 }
 @media (max-width: 1100px) {
+  .about__title { font-size: 4vw; } /* each sentence stays on one line beside the photos */
   /* No room for the staircase: each text goes under its step */
   .process__guides { display: none; }
   .process ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 24px; }
@@ -421,12 +472,19 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .case__columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .case__quote .case__figure { width: min(100%, 424px); }
   .faq { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .about__title { font-size: 48px; }
+  .about__intro { flex-direction: column; align-items: flex-start; gap: 48px; }
+  .services { grid-template-columns: minmax(0, 1fr); }
+  .service { height: 440px; }
   .footer__portrait { width: 354px; height: 320px; }
   .footer__columns { gap: 72px; }
   .teams { flex-direction: column; gap: 32px; }
   .teams__heading { flex: none; max-width: 447px; }
   .teams__wall { width: 100%; max-width: 675px; }
   .testimonials__heading { min-height: 0; }
+}
+@media (min-width: 761px) and (max-width: 960px) {
+  .service img { object-position: 50% 5%; } /* wide cards: keep the top of the picture */
 }
 @media (max-width: 760px) {
   :root { --gutter: 20px; --section: 88px; --hero-gap: 116px; --tools-gap: 72px; --work-gap: 72px; --nav-space: 130px; --u: .75px; }
@@ -449,6 +507,21 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   .case__columns dd { font-size: 16px; line-height: 24px; }
   .case__columns--stats dt { font-size: 48px; line-height: 58px; }
   .case__columns--stats dd { margin-top: 8px; }
+  .about__intro { padding-top: 48px; gap: 32px; }
+  .about__title { font-size: min(34px, 7.4vw); } /* each sentence stays on one line */
+  .about__bio { margin-top: 20px; font-size: 18px; line-height: 27px; }
+  .about__photos { --p: min(.72px, .2vw); align-self: center; }
+  .about__help { margin-top: 64px; }
+  .services, .timeline { margin-top: 28px; }
+  .services { gap: 16px; }
+  .service { height: 380px; padding: 25px; border-radius: 24px; }
+  .service p { font-size: 16px; line-height: 24px; }
+  .timeline__row { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 24px 0 24px 28px; }
+  .timeline__row::before { top: 33px; }
+  .timeline h3, .timeline h4 { font-size: 20px; line-height: 26px; }
+  .timeline p, .timeline ul { font-size: 16px; line-height: 24px; }
+  .timeline ul { margin-top: 10px; padding-left: 20px; }
+  .about__call { flex-direction: column; align-items: flex-start; gap: 24px; }
   .testimonials__heading br { display: none; } /* too narrow for the fixed break: wrap naturally */
   .heading { font-size: 26px; }
   .nav { grid-template-columns: 1fr auto; top: -8px; row-gap: 0; padding: 16px 20px 2px; margin-bottom: 10px; }

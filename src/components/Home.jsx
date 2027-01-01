@@ -6,6 +6,7 @@ import Process from './Process.jsx'
 import Testimonials from './Testimonials.jsx'
 import Faq from './Faq.jsx'
 import useReveal from '../useReveal.js'
+import { faqs } from '../data.js'
 
 export default function Home() {
   useReveal()
@@ -17,7 +18,7 @@ export default function Home() {
       <Teams />
       <Process />
       <Testimonials />
-      <Faq />
+      <Faq heading="Kind words from the people I’ve built products with." items={faqs} />
     </>
   )
 }
