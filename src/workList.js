@@ -18,7 +18,7 @@ export const workList = [
   { id: 'innercise', name: 'Innercise', text: 'Mindset training, meditation and coaching in one app', images: [84, 158, 122, 158], href: '#case/innercise' },
   { id: 'healio', name: 'Healio', text: 'A brand and platform\nfor 24/7 healthcare', images: [127, 158, 98, 158], href: '#case/healio' },
   { id: 'zentra', name: 'Zentra Medtech', text: 'Making heart care\ntechnology feel human', images: [109, 158, 135, 158], href: '#case/zentra' },
-  { id: 'ubix', name: 'UBIX.AI', text: 'Making data science easier to use, without code', images: [109, 158, 135, 158] },
+  { id: 'ubix', name: 'UBIX.AI', text: 'Making data science easier to use, without code', images: [109, 158, 135, 158], href: '#case/ubix' },
   { id: 'ubix-imu', name: 'UBIX IMU', text: 'Finding and taking university courses in one place', services: 'Product design, AI experience, Sales funnel' },
   { id: 'ubix-oasis', name: 'UBIX OASIS', text: 'Connecting patients, doctors and health centers', services: 'Product design, AI experience, Sales funnel' },
   { id: 'heartstamp', name: 'HeartStamp', text: 'Turning one prompt\ninto a personal card', services: 'iOS app, AI assistant, Card editor, Checkout' },

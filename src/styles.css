@@ -382,6 +382,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case__columns--stats dt { font-size: 72px; line-height: 86px; }
 .case__columns--stats dd { max-width: calc(1320px / var(--count, 4) - 42px); margin-top: 16px; }
 
+.case__columns--large dt { font-size: 32px; line-height: 38px; }
+.case__columns--large dd { max-width: 400px; margin-top: 16px; }
+
 .case__section { display: grid; gap: 60px; margin-top: var(--section); }
 .case__big { max-width: 830px; font-size: 48px; font-weight: 500; line-height: 58px; }
 .case__heading { max-width: 447px; font-size: 32px; font-weight: 500; line-height: 42px; }
@@ -392,6 +395,11 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case__list dt { font-weight: 500; line-height: 22px; color: var(--text); }
 .case__rows { display: grid; gap: 24px; }
 .case__row { display: grid; grid-template-columns: var(--cols); gap: 24px; } /* the pictures' widths in Figma, as proportions */
+.case__cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.case__card { padding: 19px 19px 46px; border: 1px solid var(--card-line); border-radius: 32px; background: var(--card); }
+.case__card img { width: 100%; height: auto; border-radius: 20px; }
+.case__card h3 { margin: 28px 12px 0; font-size: 24px; font-weight: 500; line-height: 34px; }
+.case__card p { margin: 8px 20px 0 12px; font-size: 18px; line-height: 25px; color: var(--dim); }
 .case__quote { display: grid; grid-template-columns: minmax(0, 740fr) minmax(0, 424fr); column-gap: 11.818%; align-items: center; }
 .case__quote blockquote { font-size: 40px; font-weight: 500; line-height: 52px; }
 .case__quote > figure:first-child figcaption { margin-top: 32px; font-size: 18px; line-height: 27px; color: var(--dim); }
@@ -608,6 +616,10 @@ html:has(.popup[open]) { overflow: hidden; scrollbar-gutter: stable; } /* the pa
   .case__list > div { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-block: 16px; }
   .case__columns { gap: 32px 20px; }
   .case__columns dd { font-size: 16px; line-height: 24px; }
+  .case__columns--large dt { font-size: 26px; line-height: 32px; }
+  .case__columns--large dd { margin-top: 8px; }
+  .case__cards { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .case__card { padding: 14px 14px 28px; border-radius: 24px; }
   .case__columns--stats dt { font-size: 48px; line-height: 58px; }
   .case__columns--stats dd { margin-top: 8px; }
   .about__intro { padding-top: 48px; gap: 32px; }

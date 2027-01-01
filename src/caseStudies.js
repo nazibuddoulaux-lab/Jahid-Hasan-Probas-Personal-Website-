@@ -6,7 +6,8 @@
 //   text       a paragraph beside the title
 //   list       [name, description] lines beside the title
 //   rows       pictures: each row holds one or more, sized as in Figma [file, alt, width, height, options]
-//   columns    [name, description] side by side
+//   cards      small cards side by side [file, alt, name, description]
+//   columns    [name, description] side by side; with "big", the names are larger
 //   stats      [number, description] side by side
 //   quote      { text, by, photo }
 // Pictures are in public/assets/cases.
@@ -342,6 +343,110 @@ export const caseStudies = {
         title: 'One look across every page.',
         text: 'The home and inner pages share the same type, spacing and tone, so the site feels like one brand.',
         rows: [[['zentra-pages', 'Home and Cardiology pages side by side', 1320, 836]]],
+      },
+    ],
+  },
+  ubix: {
+    title: 'UBIX turns data into answers, without code. We redesigned it.',
+    intro: 'A platform for everyone who works with data, from small business owners to data scientists.',
+    cover: ['ubix-cover', 'The new UBIX dashboard on an orange background', 1320, 836],
+    more: ['innercise', 'healio'],
+    facts: [
+      ['Client', 'UBIX Labs'],
+      ['Role', 'Senior Product Designer'],
+      ['Team', '5 designers'],
+      ['Scope', 'Dashboard and 3 main spaces'],
+    ],
+    sections: [
+      {
+        title: 'The old dashboard made people search.',
+        text: 'We started with an audit of the old design. The platform could do a lot, but people had to work hard to find it.',
+        list: [
+          ['Navigation', 'The menu was crowded and hard to follow.'],
+          ['Priority', 'Important things did not stand out.'],
+          ['Consistency', 'Colours, fonts and icons did not match.'],
+          ['Feedback', 'People could not tell if an action had worked.'],
+        ],
+        rows: [
+          [['ubix-old-training', 'Old dashboard with TrainingSpace open', 648, 460], ['ubix-old-chat', 'Old dashboard with ChatUBIX open', 648, 460]],
+        ],
+      },
+      {
+        title: 'A calm place to start the day.',
+        text: 'Every space now sits in one clear row, and the latest work is right below it. People see where to go without reading a manual.',
+        rows: [
+          [['ubix-dashboard', 'New dashboard with a greeting, a row of spaces and the latest resources', 1320, 836]],
+        ],
+      },
+      {
+        title: 'Three spaces,\none clear path.',
+        text: 'Set up the project, train a model, then read the result. Each space does one of these jobs.',
+        cards: [
+          ['ubix-modelspace', 'Three steps: new project, add data, invite the team', 'ModelSpace', 'Create a project, bring in data and invite the team.'],
+          ['ubix-actionspace', 'Three steps: pick the data, choose the model, train and check', 'ActionSpace', 'Pick the data, train a model and watch it work.'],
+          ['ubix-solutionspace', 'Bar chart of stock this week', 'SolutionSpace', 'Read the results and try what could happen next.'],
+        ],
+      },
+      {
+        title: 'Every project in one place.',
+        text: 'ModelSpace is the home of each project. Teams create workspaces, decide who can see them and keep the data in order.',
+        rows: [
+          [['ubix-workspaces', 'Recent workspaces shown as cards', 1320, 836]],
+          [['ubix-new-workspace', 'Form for adding a new workspace', 648, 460], ['ubix-workspace-list', 'Recent workspaces shown as a list', 648, 460]],
+        ],
+      },
+      {
+        title: 'Train a model in four steps.',
+        list: [
+          ['Select data', 'Pick the data set you want to learn from.'],
+          ['Choose features', 'Decide what the model should look at.'],
+          ['Train', 'Start it and follow the progress live.'],
+          ['Check the result', 'See it as charts, not as code.'],
+        ],
+        rows: [
+          [['ubix-classification', 'Training a classification model, with a list of models to choose from', 1320, 836]],
+          [['ubix-regression', 'Results of a regression model', 648, 460], ['ubix-anomaly', 'Settings for anomaly detection', 648, 460]],
+          [['ubix-text-categories', 'Text sorted into categories', 648, 460], ['ubix-time-series', 'Time series shown as three line charts', 648, 460]],
+        ],
+      },
+      {
+        title: 'Every chart drawn\nfrom scratch.',
+        text: 'We designed a full set of charts for the platform. Orange points to the answer, and grey stays in the background.',
+        rows: [
+          [['ubix-charts', 'Five chart designs, from line and bar charts to a cluster plot', 1320, 836]],
+        ],
+      },
+      {
+        title: 'Answers, without the setup.',
+        text: 'SolutionSpace shows the finished result to everyone else. They can explore the charts, predict what comes next and train the model again.',
+        rows: [
+          [['ubix-results', 'Finished result with a forecast, a cluster plot and a histogram', 1320, 836]],
+          [['ubix-solutions', 'Solutions shown as cards', 648, 460], ['ubix-prediction', 'Prediction page with yearly, monthly and weekly inputs', 648, 460]],
+        ],
+      },
+      {
+        title: 'Build a dashboard\nby dragging.',
+        text: 'In the App Builder, admins choose a layout and drop in charts. No developer is needed.',
+        rows: [
+          [['ubix-app-builder', 'App Builder with a list of widgets beside a dashboard of charts', 1320, 836]],
+          [['ubix-empty-layout', 'Empty layout, ready for widgets', 648, 460], ['ubix-connect-data', 'Window for connecting a chart to its data', 648, 460]],
+        ],
+      },
+      {
+        title: 'A model that learns\nas it goes.',
+        text: 'This action learns from live feedback, by trying and correcting itself. We turned a hard idea into a simple flow people can follow.',
+        rows: [
+          [['ubix-learning', 'Learning loop linking agent, action, environment and state', 1320, 836]],
+        ],
+      },
+      {
+        title: 'Three more products grew from it.',
+        big: true,
+        columns: [
+          ['IMU.AI', 'Find courses and learn in one place. Made for universities.'],
+          ['OASIS.AI', 'Patients, doctors and health centers in one care journey.'],
+          ['Pandora.AI', 'Tax help for people and businesses, and for tax lawyers.'],
+        ],
       },
     ],
   },

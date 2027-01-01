@@ -14,10 +14,10 @@ function Picture({ of: [file, alt, width, height, { caption, whole } = {}], eage
   )
 }
 
-// Up to four short texts side by side. stats: the first line is a large number.
-function Columns({ items, stats }) {
+// Up to four short texts side by side. stats: the first line is a large number. large: a larger first line.
+function Columns({ items, stats, large }) {
   return (
-    <dl className={`case__columns${stats ? ' case__columns--stats' : ''} reveal`} style={{ '--count': Math.max(3, items.length) }}>
+    <dl className={`case__columns${stats ? ' case__columns--stats' : ''}${large ? ' case__columns--large' : ''} reveal`} style={{ '--count': Math.max(3, items.length) }}>
       {items.map(([name, text]) => (
         <div key={name}><dt>{name}</dt><dd>{text}</dd></div>
       ))}
@@ -25,7 +25,7 @@ function Columns({ items, stats }) {
   )
 }
 
-function Section({ title, big, text, list, rows, columns, stats, quote }) {
+function Section({ title, big, text, list, rows, cards, columns, stats, quote }) {
   return (
     <section className="case__section">
       {title && big && <RevealText className="case__big">{title}</RevealText>}
@@ -51,7 +51,18 @@ function Section({ title, big, text, list, rows, columns, stats, quote }) {
           ))}
         </div>
       )}
-      {columns && <Columns items={columns} />}
+      {cards && (
+        <div className="case__cards">
+          {cards.map(([file, alt, name, line]) => (
+            <article className="case__card reveal reveal--block" key={file}>
+              <img src={`/assets/cases/${file}.webp`} alt={alt} width="384" height="312" loading="lazy" />
+              <h3>{name}</h3>
+              <p>{line}</p>
+            </article>
+          ))}
+        </div>
+      )}
+      {columns && <Columns items={columns} large={big} />}
       {stats && <Columns items={stats} stats />}
       {quote && (
         <div className="case__quote">
