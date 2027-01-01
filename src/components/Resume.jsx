@@ -1,7 +1,7 @@
 import Link from './Link.jsx'
 import RevealText from './RevealText.jsx'
 import useReveal from '../useReveal.js'
-import { links } from '../data.js'
+import { email, links } from '../data.js'
 import { education, expertise, intro, jobs, skills, training } from '../resume.js'
 
 function Section({ title, loose, children }) {
@@ -50,7 +50,7 @@ export default function Resume() {
         <p className="resume__title reveal">{intro.role}</p>
         <p className="resume__text reveal">{intro.text}</p>
         <p className="resume__contact reveal">
-          <a href={`mailto:${intro.email}`}>{intro.email}</a>
+          <a href={`mailto:${email}`}>{email}</a>
           <Link href={links.linkedin}>LinkedIn</Link>
         </p>
       </header>

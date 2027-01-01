@@ -6,7 +6,6 @@ export const intro = {
   name: 'JH Probas',
   role: 'Senior UX/UI Product Designer',
   text: 'Product designer with 10+ years across AI, FinTech, HealthTech, Web3 and crypto, focused on clear business goals and the right product problems, from first research to shipped UI. Built AI products at UBIX.AI, HeartStamp and DataSource.ai.',
-  email: 'jhprobas01@gmail.com',
 }
 
 export const expertise = [
