@@ -1,4 +1,5 @@
 import Link from './Link.jsx'
+import DotPortrait from './DotPortrait.jsx'
 import { email, footerColumns, links } from '../data.js'
 
 export default function Footer() {
@@ -17,7 +18,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <img className="footer__portrait" src="/assets/portrait.webp" alt="Probas in a tan cap, looking up" width="473" height="428" loading="lazy" />
+        <DotPortrait className="footer__portrait" src="/assets/portrait.webp" alt="Portrait of Probas in a cap, looking up" />
         <img className="footer__line" src="/assets/footer-line.svg" alt="" />
         <a className="footer__title" href={`mailto:${email}`}>{email}</a>
         <div className="footer__links">
