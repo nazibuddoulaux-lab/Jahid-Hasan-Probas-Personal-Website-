@@ -4,8 +4,8 @@
 // Paste a URL (or a file path such as '/resume.pdf') between quotes to switch one on.
 export const links = {
   bookACall: 'mailto:jhprobas@gmail.com?subject=Book%20a%20call',
-  resume: null,
-  linkedin: null,
+  resume: '/assets/JH-Probas-Resume.pdf', // the file behind Download Resume; the page itself is resume.js
+  linkedin: 'https://www.linkedin.com/in/jh-probas',
   instagram: null,
   behance: null,
   zentra: null,
@@ -16,7 +16,7 @@ export const email = 'jhprobas@gmail.com'
 export const navLinks = [
   { label: 'Work', href: '#work' },
   { label: 'About Me', href: '#about' },
-  { label: 'Resume', href: links.resume },
+  { label: 'Resume', href: '#resume' },
 ]
 
 // The icons under the hero. image: a file in public/assets/tools

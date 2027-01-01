@@ -3,10 +3,12 @@ import { projects, ubix } from './data.js'
 
 const TITLE = document.title
 const all = [...projects, ubix]
-export const ABOUT = { title: 'About Me' }
-const read = () => (location.hash === '#about' ? ABOUT : all.find((p) => location.hash === `#case/${p.id}`) ?? null)
+export const ABOUT = { title: 'About Me', hash: '#about' }
+export const RESUME = { title: 'Resume', hash: '#resume' }
+const read = () =>
+  [ABOUT, RESUME].find((p) => location.hash === p.hash) ?? all.find((p) => location.hash === `#case/${p.id}`) ?? null
 
-// Which page is showing: a project (address ends in "#case/ipdc"), ABOUT ("#about") or null for the home page.
+// Which page is showing: a project (address ends in "#case/ipdc"), ABOUT, RESUME or null for the home page.
 // The home page stays in place, hidden, so Back returns to the same spot with the rows as they were.
 export default function usePage() {
   const [page, setPage] = useState(read)

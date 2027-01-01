@@ -2,9 +2,10 @@ import Actions from './Actions.jsx'
 import Faq from './Faq.jsx'
 import Link from './Link.jsx'
 import RevealText from './RevealText.jsx'
+import Services from './Services.jsx'
 import useReveal from '../useReveal.js'
 import { links } from '../data.js'
-import { bio, experience, questions, services } from '../about.js'
+import { bio, experience, questions } from '../about.js'
 
 // The About Me page. All its content is in about.js.
 export default function About() {
@@ -28,15 +29,7 @@ export default function About() {
 
       <section className="about__help container">
         <RevealText className="display">How I can help.</RevealText>
-        <ul className="services">
-          {services.map(({ name, text, image, crop }) => (
-            <li className="service reveal reveal--block" key={name}>
-              <img src={`/assets/about/${image}.webp`} alt="" loading="lazy" style={{ '--crop': crop }} />
-              <h3>{name}</h3>
-              <p>{text}</p>
-            </li>
-          ))}
-        </ul>
+        <Services />
       </section>
 
       <section className="about__section container">

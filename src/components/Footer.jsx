@@ -1,6 +1,6 @@
 import Link from './Link.jsx'
 import DotPortrait from './DotPortrait.jsx'
-import { email, footerColumns, links } from '../data.js'
+import { email, footerColumns } from '../data.js'
 
 export default function Footer() {
   return (
@@ -23,7 +23,7 @@ export default function Footer() {
         <a className="footer__title" href={`mailto:${email}`}>{email}</a>
         <div className="footer__links">
           <Link href="#about">About Me</Link>
-          <Link href={links.resume}>Resume</Link>
+          <Link href="#resume">Resume</Link>
         </div>
       </div>
     </footer>

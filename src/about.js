@@ -4,10 +4,58 @@ export const bio =
   'I’m Probas, a senior product designer. I enjoy playing with ideas, pixels and problems, and turning all that fun into products that feel simple.'
 
 // image: a file in public/assets/about. crop: which part of a tall picture shows, from 0% (top) to 100% (bottom)
+// about, includes: the popup that opens from the card. The first half of the list is its left column.
 export const services = [
-  { name: 'Website & App', text: 'Websites, web apps and mobile apps that turn visitors into loyal users.', image: 'website-app' },
-  { name: 'SaaS & Design System', text: 'Design systems that keep your team consistent while the product grows.', image: 'saas-design-system', crop: '12%' },
-  { name: 'Brand Identity', text: 'Logo, colour and type that make your product easy to know and remember.', image: 'brand-identity', crop: '15%' },
+  {
+    name: 'Website & App',
+    text: 'Websites, web apps and mobile apps that turn visitors into loyal users.',
+    image: 'website-app',
+    about: 'I design websites and apps from the first idea to the final screen. I find out what people need, plan the flow and make every screen easy to use.',
+    includes: [
+      ['Website', 'Landing pages, company sites and sales funnels'],
+      ['Web app', 'Portals and tools that run in the browser'],
+      ['iOS app', 'iPhone and iPad apps, ready for the App Store'],
+      ['Android app', 'Apps that work well on many screen sizes'],
+      ['User research', 'Interviews, surveys and competitor checks'],
+      ['Wireframe & prototype', 'Clickable drafts to try an idea early'],
+      ['User interface', 'Final screens, icons, colours and states'],
+      ['Usability testing', 'Watching real people use it, then fixing it'],
+    ],
+  },
+  {
+    name: 'SaaS & Design System',
+    text: 'Design systems that keep your team consistent while the product grows.',
+    image: 'saas-design-system',
+    crop: '12%',
+    about: 'I design SaaS products that stay clear even when they do a lot. Then I build the design system behind them, so your team can grow it easily.',
+    includes: [
+      ['SaaS product design', 'Sign-up, settings, billing and daily tasks'],
+      ['Dashboard & data', 'Charts and tables people can read quickly'],
+      ['AI features', 'Chatbots, prompts and smart suggestions'],
+      ['User flow', 'The shortest path from start to finish'],
+      ['Colour, type & spacing', 'The basic rules every screen follows'],
+      ['Component library', 'Buttons, forms and cards ready to reuse'],
+      ['Guidelines', 'Simple notes on when to use what'],
+      ['Developer handoff', 'Clean files, clear specs and quick answers'],
+    ],
+  },
+  {
+    name: 'Brand Identity',
+    text: 'Logo, colour and type that make your product easy to know and remember.',
+    image: 'brand-identity',
+    crop: '15%',
+    about: 'I give your product a look people can remember. It starts with the logo and grows into everything your customers see, on screen and in print.',
+    includes: [
+      ['Logo', 'Main logo, short logo and app icon'],
+      ['Colour palette', 'Main and supporting colours that work together'],
+      ['Typography', 'Fonts and sizes for web and print'],
+      ['Brand guidelines', 'A clear guide so everyone uses it the same way'],
+      ['Stationery', 'Business cards, letterheads and envelopes'],
+      ['Packaging', 'Boxes and labels that carry the brand'],
+      ['Pitch deck', 'Slides that explain your idea clearly'],
+      ['Social & marketing', 'Posts, banners and ads in one style'],
+    ],
+  },
 ]
 
 // now: the white dot
