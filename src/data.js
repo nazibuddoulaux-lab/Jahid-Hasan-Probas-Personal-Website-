@@ -19,6 +19,19 @@ export const navLinks = [
   { label: 'Resume', href: links.resume },
 ]
 
+// The icons under the hero. image: a file in public/assets/tools
+export const tools = [
+  { name: 'Claude', image: 'claude' },
+  { name: 'Figma', image: 'figma' },
+  { name: 'Photoshop', image: 'photoshop' },
+  { name: 'Illustrator', image: 'illustrator' },
+  { name: 'After Effects', image: 'after-effects' },
+  { name: 'Gemini', image: 'gemini' },
+  { name: 'Notion', image: 'notion' },
+  { name: 'Jira', image: 'jira' },
+  { name: 'ClickUp', image: 'clickup' },
+]
+
 // Each project is a row of cards, 424 or 648 (wide) pixels across.
 // Clicking any card opens the project's details page, which is written in caseStudies.js.
 const OPEN_CASE = 'Click to see the\nfull case study.'
@@ -78,6 +91,16 @@ export const ubix = {
     { id: 'ubix-5', image: 'ubix-5.jpg', alt: '', text: OPEN_CASE, opensCase: true },
   ],
 }
+
+export const processSteps = [
+  { name: 'Understand', text: 'Learn the users, the goal and the limits.' },
+  { name: 'Define', text: 'Agree on the main problem to solve.' },
+  { name: 'Ideate', text: 'Explore ideas fast with wireframes.' },
+  { name: 'Final Mockup', text: 'Polish the best idea into final screens.', highlight: true },
+  { name: 'Test', text: 'Watch real people use it, then fix it.' },
+  { name: 'Approval', text: 'Review together and lock the design.' },
+  { name: 'Delivery', text: 'Hand off clean files ready to build.' },
+]
 
 const CONCEPT =
   'From initial concept to final design, they were instrumental in shaping a cohesive, user-friendly platform. Their expertise in marketplace dynamics helped us attract more clients and agencies alike. A game-changer for PartnerMarket!'

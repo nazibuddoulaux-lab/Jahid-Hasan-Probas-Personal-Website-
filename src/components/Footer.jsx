@@ -17,6 +17,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
+        <img className="footer__portrait" src="/assets/portrait.webp" alt="Probas in a tan cap, looking up" width="473" height="428" loading="lazy" />
         <img className="footer__line" src="/assets/footer-line.svg" alt="" />
         <a className="footer__title" href={`mailto:${email}`}>{email}</a>
         <div className="footer__links">

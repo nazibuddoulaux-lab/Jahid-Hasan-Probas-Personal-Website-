@@ -1,6 +1,8 @@
 import Hero from './Hero.jsx'
+import Tools from './Tools.jsx'
 import Work from './Work.jsx'
 import Teams from './Teams.jsx'
+import Process from './Process.jsx'
 import Testimonials from './Testimonials.jsx'
 import Faq from './Faq.jsx'
 import useReveal from '../useReveal.js'
@@ -10,8 +12,10 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <Tools />
       <Work />
       <Teams />
+      <Process />
       <Testimonials />
       <Faq />
     </>
